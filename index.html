@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nätverksprov: övningsprov L1–L4</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --text:#1c2230; --muted:#5c6579; --line:#dde1ea;
+  --accent:#1f5fd6; --accent-ink:#ffffff; --ok:#14804a; --ok-bg:#e4f5ec; --bad:#b3261e; --bad-bg:#fbe9e7; --code:#eef1f6;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#12151c; --card:#1b2029; --text:#e6e9f0; --muted:#9aa4b8; --line:#2d3442;
+    --accent:#6ea0ff; --accent-ink:#0c1220; --ok:#5fd394; --ok-bg:#15301f; --bad:#ff8a80; --bad-bg:#3a1b19; --code:#252b37;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:18px;align-items:flex-start;justify-content:center}
+main{flex:1;min-width:0;max-width:760px;margin:0 auto;padding:20px 0 90px}
+aside#tools{width:350px;flex:none;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+aside#tools[hidden]{display:none}
+aside#tools details{border-top:1px solid var(--line);padding:8px 0}
+aside#tools details:first-of-type{border-top:0}
+aside#tools summary{font-weight:600;color:var(--text)}
+@media(max-width:1099px){
+  aside#tools{position:fixed;left:8px;right:8px;bottom:58px;width:auto;max-height:68vh;margin:0;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+}
+#toolsbtn{position:fixed;right:14px;bottom:14px;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.calc input{margin:8px 0 4px}
+.cout{min-height:1.5em;text-align:right;color:var(--muted);padding:0 4px}
+.cout b{color:var(--text);font-size:1.15rem}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.keys button{padding:9px 0;text-align:center}
+textarea{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical;margin:8px 0}
+textarea:focus{outline:2px solid var(--accent)}
+table.t{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:3px 6px;text-align:center}
+table.t th{background:var(--code)}
+h1{font-size:1.5rem;margin:8px 0 4px}
+h2{font-size:1.15rem;margin:0 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.menu{text-align:left;padding:14px}
+button.menu b{display:block}
+button.menu span{color:var(--muted);font-size:.9rem}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.chip{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:0 0 8px;padding:11px 13px}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt .k{width:1.4em;flex:none;color:var(--muted)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:5px}
+.given{background:var(--code);border-radius:8px;padding:10px 12px;margin:8px 0 12px}
+.given div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tip{margin:0 0 12px;padding:10px 14px;border:1px solid var(--accent);border-radius:10px;background:var(--code)}
+.tip[hidden]{display:none}
+.tip ol{margin:6px 0 0;padding-left:20px}
+.tip li{margin:4px 0}
+h4.grp{margin:14px 0 2px;padding-top:8px;border-top:1px solid var(--line);font-size:.95rem}
+select.ok{border-color:var(--ok);background:var(--ok-bg)}
+select.bad{border-color:var(--bad);background:var(--bad-bg)}
+label.f select{font:inherit;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+label.f{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:8px;align-items:center;margin:6px 0}
+@media(max-width:520px){label.f{grid-template-columns:1fr}}
+input[type=text]{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:0}
+input.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.mark{font-weight:700;min-width:1.2em;text-align:center}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.fb h3{margin:0 0 4px;font-size:1rem}
+.sol{margin-top:8px;color:var(--text)}
+.sol li{margin:3px 0}
+.big{font-size:2.4rem;font-weight:700;margin:4px 0}
+.review{border-top:1px solid var(--line);padding:10px 0}
+.review:first-child{border-top:0}
+.opts label{margin-right:12px;display:inline-flex;gap:5px;align-items:center}
+.muted{color:var(--muted)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+details summary{cursor:pointer;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="layout">
+<main id="app"></main>
+<aside id="tools" hidden aria-label="Verktyg"></aside>
+</div>
+<button id="toolsbtn" aria-expanded="false">Verktyg</button>
+
+<script>
+"use strict";
+/* ============ Hjälpfunktioner ============ */
+const rnd = n => Math.floor(Math.random()*n);
+const rint = (a,b) => a + rnd(b-a+1);
+const pick = a => a[rnd(a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* IP-matematik med osignerade 32-bitars heltal */
+function ipToInt(s){
+  const p=String(s).trim().split('.');
+  if(p.length!==4) return null;
+  let n=0;
+  for(const x of p){ if(!/^\d{1,3}$/.test(x)) return null; const v=+x; if(v>255) return null; n=n*256+v; }
+  return n;
+}
+function intToIp(n){ return [Math.floor(n/16777216)%256, (n>>>16)&255, (n>>>8)&255, n&255].join('.'); }
+function maskInt(p){ return p===0?0:((0xFFFFFFFF<<(32-p))>>>0); }
+function maskStr(p){ return intToIp(maskInt(p)); }
+function classPrefix(firstOctet){ return firstOctet<128?8:(firstOctet<192?16:24); }
+function className(firstOctet){ return firstOctet<128?'A':(firstOctet<192?'B':'C'); }
+function parseMask(s){
+  s=String(s).trim();
+  let m=s.match(/^\/?(\d{1,2})$/);
+  if(m){ const p=+m[1]; return p<=32 ? maskInt(p) : null; }
+  const v=ipToInt(s); return v;
+}
+function subnetInfo(ip,p){
+  const m=maskInt(p);
+  const net=(ip & m)>>>0;
+  const size=Math.pow(2,32-p);
+  const bc=net+size-1;
+  return {net,bc,size,first:net+1,last:bc-1};
+}
+const bin8 = n => n.toString(2).padStart(8,'0');
+function binIp(n){ return [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].map(bin8).join('.'); }
+const MAGIC = {128:1,192:2,224:3,240:4,248:5,252:6,254:7,255:8};
+
+/* ============ Förklaringar för subnätting ============ */
+function explainSubnet(ip,p){
+  const first=ip>>>24, cp=classPrefix(first), sb=p-cp, hb=32-p;
+  const k = p%8===0 ? p/8-1 : Math.floor(p/8);
+  const bits = p-8*k, step=Math.pow(2,8-bits);
+  const oct=(ip>>>(24-8*k))&255, netOct=Math.floor(oct/step)*step;
+  const i=subnetInfo(ip,p);
+  return `<ul class="sol">
+    <li>Klass ${className(first)} har originalmask /${cp}. Ny mask /${p} = <code>${maskStr(p)}</code>. Subnätbitar = ${p} − ${cp} = <b>${sb}</b>, hostbitar = 32 − ${p} = <b>${hb}</b>.</li>
+    <li>Antal subnät = 2<sup>${sb}</sup> = <b>${Math.pow(2,sb).toLocaleString('sv-SE')}</b>. Hosts per subnät = 2<sup>${hb}</sup> − 2 = <b>${(Math.pow(2,hb)-2).toLocaleString('sv-SE')}</b>.</li>
+    <li>Masken ändras i oktett ${k+1}, där den har ${bits} ettor, så intervallet är 2<sup>${8-bits}</sup> = <b>${step}</b>.</li>
+    <li>Oktett ${k+1} i IP-adressen är ${oct}. Närmaste multipel av ${step} som inte är större är ${netOct}. Nätverksadress: <code>${intToIp(i.net)}</code>.</li>
+    <li>Nästa subnät börjar på <code>${intToIp(i.bc+1>4294967295?i.bc:i.bc+1)}</code>, så broadcast är ett steg före: <code>${intToIp(i.bc)}</code>. Första host <code>${intToIp(i.first)}</code>, sista host <code>${intToIp(i.last)}</code>.</li>
+    <li class="muted">Kontroll i binärt: IP <code>${binIp(ip)}</code> AND mask <code>${binIp(maskInt(p))}</code> = <code>${binIp(i.net)}</code>.</li>
+  </ul>`;
+}
+
+/* ============ Generatorer för subnätting ============ */
+function randomHostIp(cls){
+  let a,b,c,d;
+  if(cls==='A'){ a=pick([10,10,rint(1,126)]); if(a===127)a=10; }
+  else if(cls==='B'){ a=pick([172,172,rint(128,191)]); }
+  else { a=pick([192,192,rint(192,223)]); }
+  b = (a===172&&Math.random()<.7)?rint(16,31):rint(0,255);
+  if(a===192&&Math.random()<.6) b=168;
+  c=rint(0,255); d=rint(0,255);
+  return ((a*256+b)*256+c)*256+d;
+}
+function prefixRange(cls,level){
+  if(cls==='C') return [25,30];
+  if(cls==='B') return [17,level==='lätt'?23:30];
+  return [9,level==='lätt'?15:30];
+}
+function genSubnetFields(level,full){
+  const cls = level==='lätt' ? 'C' : level==='medel' ? pick(['C','C','B']) : pick(['C','B','A']);
+  let ip,p,inf;
+  do{
+    const [lo,hi]=prefixRange(cls,level);
+    p=rint(lo,hi); ip=randomHostIp(cls); inf=subnetInfo(ip,p);
+  }while(ip===inf.net||ip===inf.bc||(ip>>>24)===127);
+  const first=ip>>>24, cp=classPrefix(first), sb=p-cp, hb=32-p;
+  const fields=[];
+  if(full){
+    fields.push({label:'Antal subnätbitar',type:'int',val:sb});
+    fields.push({label:'Antal subnät',type:'int',val:Math.pow(2,sb)});
+    fields.push({label:'Antal hostbitar',type:'int',val:hb});
+    fields.push({label:'Hosts per subnät',type:'int',val:Math.pow(2,hb)-2});
+  }
+  fields.push({label:'Nätverksadress',type:'ip',val:inf.net});
+  fields.push({label:'Första host',type:'ip',val:inf.first});
+  fields.push({label:'Sista host',type:'ip',val:inf.last});
+  fields.push({label:'Broadcast',type:'ip',val:inf.bc});
+  return {
+    kind:'fields', cat:'Subnätting', ip, p,
+    prompt:'Beräkna subnätets värden för hostadressen nedan.',
+    given:[['Host-IP',intToIp(ip)],['Originalmask',maskStr(cp)+' (/'+cp+')'],['Ny mask',maskStr(p)+' (/'+p+')']],
+    fields, explain:explainSubnet(ip,p)
+  };
+}
+function genWhichSubnet(level){
+  const q=genSubnetFields(level,false);
+  q.fields=[q.fields[0]];
+  q.prompt='Vilket subnät (nätverksadress) tillhör hostadressen?';
+  q.given=[['Host-IP',intToIp(q.ip)],['Mask',maskStr(q.p)+' (/'+q.p+')']];
+  return q;
+}
+function genPrefix(){
+  const p=rint(9,30);
+  if(Math.random()<.5){
+    return {kind:'fields',cat:'Subnätting',prompt:`Omvandla CIDR-prefixet <code>/${p}</code> till dotted decimal.`,given:[],
+      fields:[{label:'Subnätmask',type:'ip',val:maskInt(p)}],
+      explain:`<ul class="sol"><li>/${p}: ${Math.floor(p/8)} hela oktetter med 255${p%8?`, resten ${p%8} ettor`:''}.</li>${p%8?`<li>${p%8} ettor i en oktett = <b>${[128,192,224,240,248,252,254][p%8-1]}</b> (magic-listan).</li>`:''}<li>Svar: <code>${maskStr(p)}</code></li></ul>`};
+  }
+  return {kind:'fields',cat:'Subnätting',prompt:`Omvandla <code>${maskStr(p)}</code> till CIDR-prefix.`,given:[],
+    fields:[{label:'Prefix (t.ex. /24)',type:'prefix',val:p}],
+    explain:`<ul class="sol"><li>Varje 255 ger 8 ettor. ${p%8?`Oktetten ${[128,192,224,240,248,252,254][p%8-1]} ger ${p%8} ettor.`:''}</li><li>Summa: <b>/${p}</b></li></ul>`};
+}
+function genMaskForHosts(){
+  const N=pick([2,5,10,12,13,25,30,40,50,60,62,100,120,200,250,500,1000,2000,4000,10000]);
+  let hb=2; while(Math.pow(2,hb)-2<N) hb++;
+  const p=32-hb;
+  const rows=[]; for(let h=2;h<=hb;h++) rows.push(`2<sup>${h}</sup> − 2 = ${Math.pow(2,h)-2} ${Math.pow(2,h)-2>=N?'(räcker)':'(för litet)'}`);
+  return {kind:'fields',cat:'Subnätting',
+    prompt:`Du behöver minst <b>${N}</b> hosts per subnät och vill ha så många subnät som möjligt. Vilken mask ska du använda? (Svara med dotted decimal eller /prefix.)`,given:[],
+    fields:[{label:'Subnätmask',type:'mask',val:p}],
+    explain:`<ul class="sol"><li>Prova hostbitar uppåt: ${rows.join('; ')}.</li><li>${hb} hostbitar → prefix 32 − ${hb} = /${p} = <code>${maskStr(p)}</code>.</li></ul>`};
+}
+function genAssignable(){
+  const p=rint(26,29); const size=Math.pow(2,32-p);
+  const base=pick([[192,168,rint(0,255)],[192,168,rint(0,255)],[10,rint(0,255),rint(0,255)]]);
+  const sub=rint(1,Math.floor(256/size)-2)*size;
+  const net=((base[0]*256+base[1])*256+base[2])*256+sub;
+  const cands=[
+    [net,'nätverksadress'],[net+1,'host'],[net+Math.floor(size/2),'host'],[net+size-2,'host'],
+    [net+size-1,'broadcast'],[net+size,'nästa subnät'],[net-1,'föregående subnäts broadcast']
+  ];
+  const chosen=shuffle(cands).slice(0,5);
+  if(!chosen.some(c=>c[1]==='host')) chosen[0]=cands[1];
+  const opts=chosen.map(c=>({text:intToIp(c[0]),right:c[1]==='host',why:c[1]}));
+  return {kind:'multi',cat:'Subnätting',
+    prompt:`Du tilldelar adresser i subnätet <code>${intToIp(net)}/${p}</code>. Vilka av adresserna kan tilldelas hosts? (Välj alla som stämmer.)`,
+    opts, explain:`<ul class="sol"><li>Mask ${maskStr(p)}, intervall ${size}. Subnätet är ${intToIp(net)} – ${intToIp(net+size-1)}.</li><li>Nätverksadress ${intToIp(net)} och broadcast ${intToIp(net+size-1)} kan inte tilldelas. Giltiga hosts är ${intToIp(net+1)} – ${intToIp(net+size-2)}.</li></ul>`};
+}
+function genTopology(){
+  const masks=['255.255.255.0','255.255.255.128','255.255.255.192','255.255.255.224','255.255.255.240'];
+  const subs=[1,2,4,8,16], hosts=[254,126,62,30,14];
+  const i=rnd(5);
+  const nLo = i===0?1:subs[i-1]+1, nHi=subs[i];
+  const hLo = i===4?2:hosts[i+1]+1, hHi=hosts[i];
+  const n=rint(nLo,nHi), h=rint(hLo,hHi);
+  const lan=[h]; for(let k=1;k<n;k++) lan.push(rint(2,h));
+  const rows=masks.map((m,j)=>`<li><code>${m}</code>: ${subs[j]} subnät, ${hosts[j]} hosts → ${subs[j]>=n&&hosts[j]>=h?'<b>uppfyller båda kraven</b>':(subs[j]<n?'för få subnät':'för få hosts')}</li>`).join('');
+  return {kind:'mcq',cat:'Subnätting',
+    prompt:`Nätet <code>192.168.10.0</code> ska delas upp för ${n} LAN. Det största LAN:et behöver ${h} hosts (övriga: ${lan.slice(1).join(', ')||'–'}). Vilken mask ska användas?`,
+    opts:masks.map((m,j)=>({text:m,right:j===i})), explain:`<ul class="sol">${rows}</ul>`};
+}
+
+/* ===== Uträkning mask för mask (som på tavlan) ===== */
+const V_NO='Passar inte', V_BIG='Passar, men större än kravet', V_BEST='Passar bäst (närmast kravet)';
+function genHostsMethod(){
+  const N=pick([5,6,10,12,13,14,20,25,29,30,40,50,60,62,100,120]);
+  let hb=2; while(Math.pow(2,hb)-2<N) hb++;
+  const pc=32-hb;                       // rätt prefix
+  const others=shuffle([25,26,27,28,29,30].filter(x=>x!==pc)).slice(0,4);
+  const ps=shuffle([pc,...others]);
+  const fields=[]; const lines=[];
+  ps.forEach(p=>{
+    const h=32-p, hosts=Math.pow(2,h)-2, g=maskStr(p);
+    const verdict=hosts<N?V_NO:(p===pc?V_BEST:V_BIG);
+    fields.push({group:g,label:'Mask i binärt',type:'bin',val:p});
+    fields.push({group:g,label:'Antal hostbitar',type:'int',val:h});
+    fields.push({group:g,label:'Antal hosts (2^h − 2)',type:'int',val:hosts});
+    fields.push({group:g,label:'Bedömning',type:'sel',val:verdict,opts:[V_NO,V_BIG,V_BEST]});
+    lines.push(`<li><code>${g}</code>: ${h} hostbitar, 2<sup>${h}</sup> − 2 = ${hosts} → ${verdict.toLowerCase()}</li>`);
+  });
+  fields.push({group:'Slutsats',label:'Vald mask',type:'sel',val:maskStr(pc),opts:ps.map(maskStr)});
+  return {kind:'fields',cat:'Subnätting',
+    prompt:`Företaget använder <code>192.168.1.0 /24</code> och vill skapa så många subnät som möjligt. Största subnätet behöver <b>${N}</b> hosts. Räkna ut varje mask nedan (hostbitar och antal hosts), bedöm om den passar och välj sedan rätt mask.`,
+    given:[['Krav',`minst ${N} hosts per subnät`]], fields,
+    explain:`<ul class="sol"><li>Antal hosts = 2<sup>hostbitar</sup> − 2. Hostbitar är nollorna i masken.</li>${lines.join('')}<li>Den minsta masken som ändå rymmer ${N} hosts ger flest subnät: <code>${maskStr(pc)}</code>.</li></ul>`};
+}
+function genTopoMethod(){
+  const masks=[24,25,26,27,28], subs=[1,2,4,8,16], hosts=[254,126,62,30,14];
+  const i=rnd(5);
+  const nLo=i===0?1:subs[i-1]+1, nHi=subs[i], hLo=i===4?2:hosts[i+1]+1, hHi=hosts[i];
+  const n=rint(nLo,nHi), h=rint(hLo,hHi);
+  const V_FEW_S='För få subnät', V_FEW_H='För få hosts', V_OK='Fyller båda kraven';
+  const fields=[], lines=[];
+  masks.forEach((p,j)=>{
+    const g=maskStr(p), sb=p-24, hb=32-p, verdict=subs[j]<n?V_FEW_S:(hosts[j]<h?V_FEW_H:V_OK);
+    fields.push({group:g,label:'Mask i binärt',type:'bin',val:p});
+    fields.push({group:g,label:'Subnätbitar (8 − hostbitar)',type:'int',val:sb});
+    fields.push({group:g,label:'Antal subnät (2^s)',type:'int',val:subs[j]});
+    fields.push({group:g,label:'Antal hosts (2^h − 2)',type:'int',val:hosts[j]});
+    fields.push({group:g,label:'Bedömning',type:'sel',val:verdict,opts:[V_FEW_S,V_FEW_H,V_OK]});
+    lines.push(`<li><code>${g}</code>: ${sb} subnätbitar → ${subs[j]} subnät, ${hb} hostbitar → ${hosts[j]} hosts → ${verdict.toLowerCase()}</li>`);
+  });
+  fields.push({group:'Slutsats',label:'Vald mask',type:'sel',val:maskStr(masks[i]),opts:masks.map(maskStr)});
+  return {kind:'fields',cat:'Subnätting',
+    prompt:`Nätet <code>192.168.10.0</code> ska delas upp i <b>${n}</b> subnät, och det största subnätet behöver <b>${h}</b> hosts. Originalmasken är 255.255.255.0. Räkna ut varje mask, bedöm den och välj rätt.`,
+    given:[['Krav',`${n} subnät och ${h} hosts i det största`]], fields,
+    explain:`<ul class="sol"><li>Subnätbitar = nollor i originalmasken (8) − nollor i nya masken. Subnät = 2<sup>s</sup>, hosts = 2<sup>h</sup> − 2.</li>${lines.join('')}</ul>`};
+}
+
+/* ===== Magiska listan som övning ===== */
+function genMagic(){
+  const vals=[128,192,224,240,248,252,254,255];
+  const all=Math.random()<.5;
+  const picks=all?vals.map(v=>[v,true]):sample2(vals,5).map(v=>[v,Math.random()<.5]);
+  const fields=picks.map(([v,fwd])=> fwd
+    ? {label:`${v} → antal ettor`,type:'int',val:MAGIC[v]}
+    : {label:`${MAGIC[v]} ettor → värde`,type:'int',val:v});
+  return {kind:'fields',cat:'Subnätting',
+    prompt:all?'Skriv ut magiska listan: hur många ettor motsvarar varje oktettvärde?':'Magiska listan: fyll i det som saknas.',given:[],fields,
+    explain:`<ul class="sol"><li>${vals.map(v=>`${v} → ${MAGIC[v]}`).join(', ')}</li><li>Bitvärden: 128 64 32 16 8 4 2 1. Värdet är summan av de första ettornas bitvärden (t.ex. 3 ettor = 128+64+32 = 224).</li></ul>`};
+}
+function sample2(a,n){ return shuffle(a).slice(0,n); }
+
+/* ===== Verktyg: miniräknare, anteckningar, magisk lista, omvandlare ===== */
+function calcExpr(expr){
+  const s=String(expr).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'');
+  if(!s||!/^[0-9+\-*/^().]+$/.test(s)) throw new Error('x');
+  let i=0;
+  const peek=()=>s[i];
+  function num(){ const m=/^(\d+(\.\d*)?|\.\d+)/.exec(s.slice(i)); if(!m) throw new Error('x'); i+=m[0].length; return parseFloat(m[0]); }
+  function atom(){
+    if(peek()==='('){ i++; const v=add(); if(peek()!==')') throw new Error('x'); i++; return v; }
+    if(peek()==='-'){ i++; return -pow(); }
+    if(peek()==='+'){ i++; return pow(); }
+    return num();
+  }
+  function pow(){ const b=atom(); if(peek()==='^'){ i++; return Math.pow(b,pow()); } return b; }
+  function mul(){ let v=pow(); while(peek()==='*'||peek()==='/'){ const o=s[i++]; const r=pow(); v=o==='*'?v*r:v/r; } return v; }
+  function add(){ let v=mul(); while(peek()==='+'||peek()==='-'){ const o=s[i++]; const r=mul(); v=o==='+'?v+r:v-r; } return v; }
+  const v=add(); if(i!==s.length||!isFinite(v)) throw new Error('x');
+  return v;
+}
+const fmtNum = v => Number.isInteger(v) ? String(v) : String(+v.toPrecision(12));
+const d2b = str => str.trim().split('.').map(g=>{ if(!/^\d{1,3}$/.test(g)||+g>255) throw new Error('x'); return bin8(+g); }).join('.');
+const b2d = str => str.trim().split('.').map(g=>{ if(!/^[01]{1,8}$/.test(g)) throw new Error('x'); return parseInt(g,2); }).join('.');
+const MAGIC_TEXT='Magiska listan\n128 = 1\n192 = 2\n224 = 3\n240 = 4\n248 = 5\n252 = 6\n254 = 7\n255 = 8\n\nBitvärden: 128 64 32 16 8 4 2 1\n';
+const tools=document.getElementById('tools'), toolsBtn=document.getElementById('toolsbtn');
+function initTools(){
+  let saved=''; try{ saved=localStorage.getItem('nv-notes')||''; }catch(e){}
+  const pw=[]; for(let n=1;n<=24;n++) pw.push(`<tr><td>${n}</td><td>${Math.pow(2,n).toLocaleString('sv-SE')}</td><td>${(Math.pow(2,n)-2).toLocaleString('sv-SE')}</td></tr>`);
+  tools.innerHTML=`
+  <div class="row" style="justify-content:space-between"><b>Verktyg</b><button id="tclose">Stäng</button></div>
+  <details open><summary>Miniräknare</summary><div class="calc">
+    <input type="text" id="cin" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="t.ex. 2^5-2">
+    <div class="cout mono" id="cout">&nbsp;</div>
+    <div class="keys">${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','^','+','(',')','⌫','C'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button data-k="=" class="primary" style="grid-column:1/-1">=</button></div>
+  </div></details>
+  <details open><summary>Anteckningar</summary>
+    <textarea id="notes" rows="9" placeholder="Skriv och räkna här: magiska listan, binärt, intervall, delnät…"></textarea>
+    <div class="row"><button id="addmagic">Skriv in magiska listan</button><button id="clrnotes">Rensa</button></div>
+  </details>
+  <details><summary>Magisk lista och bitvärden</summary>
+    <table class="t"><tr><th>Oktettvärde</th><th>Ettor</th><th>Intervall</th></tr>
+    ${[128,192,224,240,248,252,254,255].map(v=>`<tr><td>${v}</td><td>${MAGIC[v]}</td><td>${256-v||1}</td></tr>`).join('')}</table>
+    <table class="t"><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></table>
+    <div class="muted" style="font-size:.85rem">Intervall = bitvärdet för sista ettan i masken. Subnät = 2<sup>subnätbitar</sup>, hosts = 2<sup>hostbitar</sup> − 2.</div>
+  </details>
+  <details><summary>Tvåpotenser</summary>
+    <table class="t"><tr><th>n</th><th>2<sup>n</sup></th><th>2<sup>n</sup> − 2</th></tr>${pw.join('')}</table>
+  </details>
+  <details><summary>Omvandlare binärt och decimalt</summary>
+    <label class="muted" style="font-size:.85rem">Decimalt → binärt (t.ex. 224 eller 192.168.1.10)</label>
+    <input type="text" id="d2b" autocomplete="off" spellcheck="false"><div class="cout mono" id="d2bo">&nbsp;</div>
+    <label class="muted" style="font-size:.85rem">Binärt → decimalt (t.ex. 11100000)</label>
+    <input type="text" id="b2d" autocomplete="off" spellcheck="false"><div class="cout mono" id="b2do">&nbsp;</div>
+  </details>`;
+  const cin=tools.querySelector('#cin'), cout=tools.querySelector('#cout'), notesEl=tools.querySelector('#notes');
+  notesEl.value=saved;
+  notesEl.addEventListener('input',()=>{ try{ localStorage.setItem('nv-notes',notesEl.value); }catch(e){} });
+  const live=()=>{ if(!cin.value.trim()){ cout.innerHTML='&nbsp;'; return; } try{ cout.innerHTML='= <b>'+fmtNum(calcExpr(cin.value))+'</b>'; }catch(e){ cout.textContent='…'; } };
+  const equals=()=>{ try{ const v=fmtNum(calcExpr(cin.value)); cout.innerHTML=esc(cin.value)+' = <b>'+v+'</b>'; cin.value=v; }catch(e){ cout.textContent='Fel i uttrycket'; } };
+  cin.addEventListener('input',live);
+  cin.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); equals(); } });
+  tools.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;
+    if(k==='=') equals(); else if(k==='C'){ cin.value=''; live(); } else if(k==='⌫'){ cin.value=cin.value.slice(0,-1); live(); } else { cin.value+=k; live(); }
+    cin.focus();
+  });
+  tools.querySelector('#addmagic').onclick=()=>{ notesEl.value=(notesEl.value?notesEl.value.replace(/\s*$/,'')+'\n\n':'')+MAGIC_TEXT; notesEl.dispatchEvent(new Event('input')); notesEl.focus(); };
+  tools.querySelector('#clrnotes').onclick=()=>{ if(!notesEl.value||confirm('Rensa anteckningarna?')){ notesEl.value=''; notesEl.dispatchEvent(new Event('input')); } };
+  const conv=(id,fn)=>{ const i=tools.querySelector('#'+id), o=tools.querySelector('#'+id+'o'); i.addEventListener('input',()=>{ if(!i.value.trim()){o.innerHTML='&nbsp;';return;} try{ o.innerHTML='<b>'+fn(i.value)+'</b>'; }catch(e){ o.textContent='…'; } }); };
+  conv('d2b',d2b); conv('b2d',b2d);
+  tools.querySelector('#tclose').onclick=()=>setTools(false);
+}
+function setTools(open){ tools.hidden=!open; toolsBtn.setAttribute('aria-expanded',String(open)); toolsBtn.textContent=open?'Dölj verktyg':'Verktyg'; }
+toolsBtn.onclick=()=>setTools(tools.hidden);
+
+/* ============ Frågebank (flerval) ============ */
+function mc(cat,q,right,wrongs,exp){ return {kind:'mcq',cat,prompt:q,opts:[{text:right,right:true},...wrongs.map(t=>({text:t,right:false}))],explain:exp||''}; }
+const BANK=[
+/* L1 */
+mc('L1','Vilken enhet kopplar ihop olika nätverk och dirigerar trafik mellan dem?','Router',['Switch','Konsolkabel','Terminalemulator'],'Switchen dirigerar inom samma LAN, routern mellan olika nätverk.'),
+mc('L1','Vilket minne lagrar startup-config?','NVRAM',['RAM','Flash','ROM'],'NVRAM är icke-flyktigt och håller startup-config.'),
+mc('L1','Vilket minne töms när strömmen går?','RAM',['Flash','NVRAM','ROM'],'RAM är flyktigt: running-config, routingtabell och ARP-cache försvinner.'),
+mc('L1','Var lagras Cisco IOS när enheten är avstängd?','Flash',['RAM','NVRAM','ROM-chippets POST'],'IOS (och VLAN-databasen) ligger i Flash och laddas till RAM vid uppstart.'),
+mc('L1','Vad innehåller ROM?','Bootstrap, mini-IOS, ROMmon och POST',['Running-config och ARP-cache','VLAN-databasen','Startup-config'],''),
+mc('L1','Vad lagras i RAM?','Running-config, routingtabell, ARP-cache och körande IOS',['Startup-config','Bootstrap och POST','Endast VLAN-databasen'],''),
+mc('L1','Vilket kommando sparar running-config permanent?','copy running-config startup-config',['copy startup-config running-config','save running-config','erase startup-config'],'Glömmer du det försvinner ändringarna vid omstart.'),
+mc('L1','Vilket läge visar prompten Router#?','Privileged EXEC',['User EXEC','Global configuration','Interface configuration'],''),
+mc('L1','Vilket läge visar prompten Router>?','User EXEC',['Privileged EXEC','Global configuration','Line configuration'],''),
+mc('L1','Vilken prompt har global configuration mode?','Router(config)#',['Router(config-if)#','Router#','Router>'],''),
+mc('L1','Vilket kommando tar dig från User EXEC till Privileged EXEC?','enable',['configure terminal','login','exit'],''),
+mc('L1','Vilket kommando tar dig från Privileged EXEC till global configuration?','configure terminal',['enable','interface','config exec'],''),
+mc('L1','Vad är skillnaden mellan enable password och enable secret?','enable secret lagras krypterat (nivå 5) och har företräde',['enable password är krypterat och enable secret är klartext','De är identiska','enable secret gäller bara på konsolen'],'enable password sparas i klartext (nivå 0).'),
+mc('L1','Vad gör service password-encryption?','Krypterar övriga lösenord i running-config (nivå 7)',['Krypterar all nätverkstrafik','Raderar alla lösenord','Aktiverar SSH'],''),
+mc('L1','Vilket kortkommando avbryter en pågående ping eller DNS-sökning?','Ctrl+Shift+6',['Ctrl+Z','Tab','Ctrl+S'],''),
+mc('L1','Vad gör Ctrl+Z i konfigurationsläge?','Lämnar konfigurationsläget och går tillbaka till Privileged EXEC',['Ångrar senaste kommandot','Startar om routern','Sparar konfigurationen'],''),
+mc('L1','Varför använder man no ip domain-lookup?','Stavfel tolkas annars som domännamn och routern hänger sig i ca 50 sekunder',['För att stänga av DHCP','För att dölja IP-adresser','För att aktivera SSH'],''),
+mc('L1','Vad gör logging synchronous?','Hindrar syslog-meddelanden från att bryta av raden du skriver',['Sparar loggar i NVRAM','Synkroniserar klockan','Skickar loggar till en server'],''),
+mc('L1','Vilka seriella inställningar används i PuTTY för konsolen?','9600 baud, 8 databitar, ingen paritet, 1 stoppbit, ingen flödeskontroll',['115200 baud, 7 databitar, jämn paritet','9600 baud, 8 databitar, jämn paritet, 2 stoppbitar','4800 baud, ingen paritet, 2 stoppbitar'],''),
+mc('L1','Varför går det inte att använda SSH eller Telnet mot en helt okonfigurerad switch?','Fjärråtkomst kräver ett interface med IP-adress (och aktiverad tjänst)',['SSH och Telnet fungerar bara på routrar','Switchar saknar IOS','Konsolporten måste vara avstängd'],''),
+mc('L1','Hur konfigurerar du en enhet som ännu saknar IP-adress?','Med konsolkabel till Console-porten',['Med Telnet','Med en korskabel till en annan switch','Med HTTPS'],''),
+mc('L1','Vilka två kommandon återställer routern till fabriksinställningar?','erase startup-config och reload',['erase running-config och copy run start','reload och copy run start','delete flash och exit'],'Svara nej på frågan om att spara när du laddar om.'),
+mc('L1','Vilket kommando visar alla interfaces med IP-adress och status i kort form?','show ip interface brief',['show running-config','show ip route','show flash'],''),
+mc('L1','Vad ger ?-tecknet i IOS CLI?','Kontextberoende hjälp',['Avbryter kommandot','Fabriksåterställer','Visar routingtabellen'],''),
+mc('L1','Vad är en vty-linje?','En virtuell linje för fjärråtkomst (Telnet/SSH)',['Konsolporten','En serieport','En sorts lösenord'],''),
+mc('L1','Vad händer med startup-config när routern startar?','Den kopieras från NVRAM till running-config i RAM',['Den raderas','Den flyttas till Flash','Den körs direkt från ROM'],''),
+mc('L1','Vilket kommando skapar ett varningsmeddelande som visas vid inloggning?','banner motd',['enable banner','login message','service banner'],''),
+mc('L1','Vilken modul sattes i routrarna i Lab 1 för att ansluta dem med seriekabel?','HWIC-2T',['WIC-3A','FastEthernet 0/0','RS-232'],''),
+mc('L1','Vad blir "int fa0/0" när det skrivs ut fullt?','interface FastEthernet 0/0',['internet fabric 0/0','interface FiberAccess 0/0','input fa 0/0'],'IOS tillåter förkortningar av kommandon.'),
+/* L2 */
+mc('L2','Vilket adressintervall tillhör klass C?','192.0.0.0 – 223.255.255.255',['128.0.0.0 – 191.255.255.255','1.0.0.0 – 126.255.255.255','224.0.0.0 – 239.255.255.255'],''),
+mc('L2','Vilken standardmask har klass B?','255.255.0.0',['255.0.0.0','255.255.255.0','255.255.255.128'],''),
+mc('L2','Vilket intervall är reserverat för loopback?','127.0.0.1 – 127.255.255.254',['10.0.0.1 – 10.255.255.254','192.168.0.1 – 192.168.255.254','224.0.0.1 – 239.255.255.254'],''),
+mc('L2','Vad används klass D (224–239) till?','Multicast',['Loopback','Privata nätverk','Vanliga hostadresser'],''),
+mc('L2','Hur många ettor motsvarar 240 i en maskoktett?','4',['3','5','6'],'Magic-listan: 128→1, 192→2, 224→3, 240→4, 248→5, 252→6, 254→7, 255→8.'),
+mc('L2','Hur många ettor motsvarar 248 i en maskoktett?','5',['4','6','3'],''),
+mc('L2','Vilken formel ger antal subnät?','2^subnätbitar',['2^hostbitar − 2','2^nätverksbitar','2 × subnätbitar'],''),
+mc('L2','Vilken formel ger antal användbara hosts?','2^hostbitar − 2',['2^subnätbitar','2^hostbitar','2^hostbitar + 2'],''),
+mc('L2','Varför dras 2 ifrån antalet hosts?','Första adressen är nätverksadress och sista är broadcast',['Två adresser reserveras för gateway och DNS','Två bitar används alltid till subnät','Routern behöver två adresser'],''),
+mc('L2','Vilken operation används för att räkna ut nätverksadressen?','AND mellan IP-adress och subnätmask',['OR mellan IP-adress och mask','XOR mellan IP och gateway','NOT på subnätmasken'],''),
+mc('L2','Hur hittar du intervallet i oktetten där masken ändras?','Bitvärdet för den sista ettan i masken',['Antal ettor i masken','Antal nollor i IP-adressen','255 minus masken i första oktetten'],'224 → 32, 192 → 64, 240 → 16.'),
+mc('L2','Vilken adress är broadcast i ett subnät?','Den sista adressen, strax före nästa subnät',['Den första adressen i subnätet','Routerns adress','Adressen där alla nätverksbitar är nollor'],''),
+mc('L2','Om originalmasken är /24 och nya masken är /27, hur många subnätbitar har lånats?','3',['5','27','8'],''),
+mc('L2','Hur många subnät skapas om man lånar 4 bitar?','16',['4','8','14'],''),
+mc('L2','Hur många bitar är en IPv4-adress totalt (nätverksbitar + hostbitar)?','32',['24','8','64'],''),
+mc('L2','Vilket intervall har masken 255.255.255.224?','32',['16','64','224'],''),
+mc('L2','Vilket intervall har 255.255.240.0 i tredje oktetten?','16',['32','240','4'],''),
+mc('L2','Vilken är klass A:s standardmask i CIDR?','/8',['/16','/24','/4'],''),
+/* L3 */
+mc('L3','Vad står DORA för?','Discover, Offer, Request, Acknowledgment',['Discover, Open, Route, Accept','Detect, Offer, Receive, Assign','Deliver, Offer, Request, Allow'],''),
+mc('L3','Vilka DHCP-meddelanden skickas som broadcast?','DHCPDISCOVER och DHCPREQUEST',['DHCPOFFER och DHCPACK','Bara DHCPDISCOVER','Alla fyra'],'Klienten ropar brett, servern svarar direkt.'),
+mc('L3','Vilket DHCP-meddelande bekräftar tilldelningen (lease)?','DHCPACK',['DHCPOFFER','DHCPDISCOVER','DHCPREQUEST'],''),
+mc('L3','Vad gör ip dhcp excluded-address?','Reserverar adresser som servern inte får dela ut',['Skapar en DHCP-pool','Stänger av DHCP','Anger DNS-server'],''),
+mc('L3','Vilket kommando skapar en DHCP-pool med namnet LAN-POOL-1?','ip dhcp pool LAN-POOL-1',['ip dhcp excluded-address LAN-POOL-1','network LAN-POOL-1','dhcp pool create LAN-POOL-1'],''),
+mc('L3','Vad anger default-router i en DHCP-pool?','Default gateway som klienterna får',['DHCP-serverns adress','DNS-servern','Nätverksadressen'],''),
+mc('L3','Vilket kommando visar utlånade adresser kopplade till MAC-adresser?','show ip dhcp binding',['show ip dhcp pool','show dhcp lease','show arp'],''),
+mc('L3','Vad betyder en APIPA-adress (169.254.x.x) på klienten?','Klienten fick inget svar från en DHCP-server',['Klienten fick adress från DHCP','Klienten har statisk adress','Klienten använder loopback'],'Saknas APIPA-adressen har klienten fått adress av servern.'),
+mc('L3','Varför behövs en DHCP Relay Agent?','Broadcast passerar inte routrar och servern ligger i ett annat subnät',['DHCP kräver två servrar','Klienter kan inte använda unicast','För att kryptera DHCP'],''),
+mc('L3','Vilket kommando konfigurerar relay?','ip helper-address <DHCP-serverns IP>',['ip dhcp relay <ip>','default-router <ip>','network <ip>'],''),
+mc('L3','På vilket interface sätter du ip helper-address?','Interfacet som tar emot klienternas broadcast',['Interfacet mot DHCP-servern','Alla interface','Konsolporten'],''),
+mc('L3','Vad gör relay-agenten med klientens broadcast?','Skickar den vidare som unicast till DHCP-servern',['Slänger den','Svarar själv med DHCPOFFER','Gör om den till multicast'],''),
+mc('L3','Hur får en router sin WAN-adress automatiskt av ISP:n?','ip address dhcp på WAN-interfacet',['ip dhcp pool WAN','ip helper-address ISP','network 0.0.0.0'],'Routern får även en dynamisk default route (S*).'),
+mc('L3','Vilket kommando visar helper address på ett interface?','show ip interface g0/0/0',['show ip dhcp binding','show running-config | section dhcp','show ip route'],''),
+mc('L3','Vilket Windows-kommando visar IP, gateway, DNS och DHCP-server?','ipconfig /all',['ping /all','show ip dhcp','netstat -r'],''),
+mc('L3','Vad gäller för lease-kommandot i Packet Tracer?','Det stöds inte',['Det krävs alltid','Det ersätter network','Det är samma sak som excluded-address'],''),
+/* L4 */
+mc('L4','När passar statisk routing bäst?','Små, enkla nätverk med få ändringar och stub-nätverk',['Stora, komplexa nätverk','Nätverk som ändras hela tiden','Nätverk med många redundanta vägar'],''),
+mc('L4','Vilken är en fördel med statisk routing?','Högre säkerhet och ingen extra bandbredd eller CPU för routingprotokoll',['Anpassar sig automatiskt till fel','Skalar bra i stora nätverk','Annonserar rutter automatiskt'],''),
+mc('L4','Vilket av dessa är ett dynamiskt routingprotokoll?','OSPF',['DHCP','ARP','Telnet'],'RIP, EIGRP och OSPF är dynamiska.'),
+mc('L4','Vad är ett stub-nätverk?','Ett nätverk med bara en väg ut',['Ett nätverk utan IP-adresser','Ett nätverk med två ISP:er','Ett nätverk som bara använder RIP'],''),
+mc('L4','Vilken route räcker i ett stub-nätverk?','En default route',['En route per fjärrnätverk','Ingen route','En dynamisk route'],''),
+mc('L4','Vilken metod för statiska routes rekommenderas?','Recursive route med next-hop-IP',['Exit interface på Ethernet','Alltid default route','Dynamisk route'],''),
+mc('L4','När kan exit interface användas?','Bara på seriella point-to-point-länkar',['På alla Ethernet-interface','Aldrig','Bara på switchar'],''),
+mc('L4','Varför bör exit interface inte användas på Ethernet?','Det kan överbelasta routerns CPU',['Det ger sämre säkerhet','Det fungerar bara med IPv6','Det kräver DHCP'],''),
+mc('L4','Vilken kod har en vanlig statisk route i show ip route?','S',['C','L','S*'],''),
+mc('L4','Vilken kod har en statisk default route?','S*',['S','C','L'],''),
+mc('L4','Vad betyder koden C i routingtabellen?','Connected (direktansluten)',['Default','Static','Cisco'],''),
+mc('L4','Vad betyder koden L i routingtabellen?','Local (routerns egen interface-adress)',['Loopback','Link','Last resort'],''),
+mc('L4','Vilket kommando skapar en default route?','ip route 0.0.0.0 0.0.0.0 <next-hop>',['ip route default <next-hop>','default-route <next-hop>','ip default-gateway 0.0.0.0'],''),
+mc('L4','Vad står längst upp i routingtabellen när en default route finns?','Gateway of last resort',['Default network up','Primary route','Static gateway'],''),
+mc('L4','Var används en default route typiskt?','Edge-router mot ISP, stub-nätverk och filialkontor',['Bara på switchar','Bara i klass A-nätverk','Aldrig i små nätverk'],''),
+mc('L4','Vilket kommando visar statiska routes i running-config?','show run | section ip route',['show ip dhcp binding','show startup-config only','show vlan'],'')
+];
+
+/* ============ Kommandofrågor ============ */
+function cmd(cat,prompt,accept,note){ return {kind:'cmd',cat,prompt,accept:Array.isArray(accept)?accept:[accept],explain:note||''}; }
+const CMDS=[
+cmd('L1','Spara running-config till NVRAM (i Privileged EXEC).',['copy running-config startup-config'],'Kortform <code>copy run start</code> funkar också.'),
+cmd('L1','Sätt ett krypterat enable-lösenord <b>cisco</b> (global configuration).',['enable secret =cisco']),
+cmd('L1','Kryptera alla lösenord som sparas i running-config.',['service password-encryption']),
+cmd('L1','Stäng av DNS-sökning så att stavfel inte får routern att hänga sig.',['no ip domain-lookup']),
+cmd('L1','Radera den sparade konfigurationen (Privileged EXEC).',['erase startup-config']),
+cmd('L1','Starta om routern.',['reload']),
+cmd('L1','Gå in i konfigurationen av konsollinjen.',['line console 0']),
+cmd('L1','Gå in i konfigurationen av alla 16 virtuella linjer (vty).',['line vty 0 15']),
+cmd('L1','Tillåt endast Telnet på vty-linjerna (i line-läge).',['transport input telnet']),
+cmd('L1','Visa aktiv konfiguration.',['show running-config']),
+cmd('L1','Visa alla interfaces med IP och status i kort form.',['show ip interface brief']),
+cmd('L1','Sätt hostnamnet R1 (global configuration).',['hostname R1']),
+cmd('L1','Skapa bannern "ACCESS DENIED" med # som avgränsare.',['banner motd #ACCESS DENIED#']),
+cmd('L3','Exkludera adresserna 192.168.10.1 till 192.168.10.9 från DHCP.',['ip dhcp excluded-address 192.168.10.1 192.168.10.9']),
+cmd('L3','Skapa DHCP-poolen LAN-POOL-1.',['ip dhcp pool LAN-POOL-1']),
+cmd('L3','Ange nätet 192.168.10.0 med mask 255.255.255.0 i poolen.',['network 192.168.10.0 255.255.255.0']),
+cmd('L3','Ange default gateway 192.168.10.1 i poolen.',['default-router 192.168.10.1']),
+cmd('L3','Ange DNS-servern 192.168.11.5 i poolen.',['dns-server 192.168.11.5']),
+cmd('L3','Visa vilka adresser DHCP-servern lånat ut.',['show ip dhcp binding']),
+cmd('L3','Konfigurera DHCP relay mot servern 192.168.11.5 (interface-läge).',['ip helper-address 192.168.11.5']),
+cmd('L3','Låt routerns WAN-interface få adress från ISP:n via DHCP.',['ip address dhcp']),
+cmd('L3','Visa DHCP-kommandona i running-config.',['show running-config | section dhcp','show run | section dhcp']),
+cmd('L4','Skapa en default route på R1 via next-hop 172.16.2.2.',['ip route 0.0.0.0 0.0.0.0 172.16.2.2']),
+cmd('L4','Skapa en statisk route till 192.168.1.0 /24 via next-hop 172.16.2.2.',['ip route 192.168.1.0 255.255.255.0 172.16.2.2']),
+cmd('L4','Skapa en statisk route till 172.16.1.0 /24 via serie-interfacet s0/0/0.',['ip route 172.16.1.0 255.255.255.0 s0/0/0']),
+cmd('L4','Visa routingtabellen.',['show ip route']),
+cmd('L4','Visa statiska routes i running-config.',['show running-config | section ip route','show run | section ip route'])
+];
+function cmdMatch(user,expected){
+  user=user.trim().replace(/^\S*[>#]\s*/,'').replace(/\s+/g,' ');
+  const u=user.split(' '), e=expected.split(' ');
+  if(u.length!==e.length) return false;
+  return u.every((t,i)=>{
+    let x=e[i], exact=false;
+    if(x[0]==='='){x=x.slice(1);exact=true;}
+    if(/[A-Z0-9#\/.]/.test(x)) exact=true;
+    if(exact) return t.toLowerCase()===x.toLowerCase();
+    t=t.toLowerCase(); x=x.toLowerCase();
+    return t.length>=2 ? x.startsWith(t) : t===x;
+  });
+}
+
+/* ============ Provbyggare ============ */
+function sample(arr,n){ return shuffle(arr).slice(0,n); }
+function buildMixed(n){
+  const nMC=Math.round(n*.45), nCmd=Math.round(n*.15), rest=n-nMC-nCmd;
+  const q=[...sample(BANK,nMC),...sample(CMDS,nCmd)];
+  const gens=[()=>genSubnetFields('medel',false),()=>genSubnetFields('lätt',true),()=>genWhichSubnet('medel'),()=>genPrefix(),()=>genPrefix(),()=>genMaskForHosts(),()=>genAssignable(),()=>genTopology(),()=>genSubnetFields('svår',false),genHostsMethod,genTopoMethod];
+  for(let i=0;i<rest;i++) q.push(gens[i%gens.length]());
+  return shuffle(q);
+}
+function buildLesson(l,n){
+  if(l==='L2'){
+    const pool=BANK.filter(b=>b.cat==='L2');
+    const q=[...sample(pool,Math.min(pool.length,Math.round(n*.4)))];
+    const gens=[()=>genSubnetFields('lätt',true),()=>genSubnetFields('medel',true),()=>genWhichSubnet('medel'),genPrefix,genMaskForHosts,genAssignable,genTopology,genHostsMethod,genTopoMethod,genMagic,()=>genSubnetFields('svår',false)];
+    let i=0; while(q.length<n){ q.push(gens[i++%gens.length]()); }
+    return shuffle(q);
+  }
+  const mcq=BANK.filter(b=>b.cat===l), cm=CMDS.filter(c=>c.cat===l);
+  const nc=Math.min(cm.length,Math.round(n*.3));
+  return shuffle([...sample(mcq,Math.min(mcq.length,n-nc)),...sample(cm,nc)]);
+}
+function buildSubnet(level,count,full,types){
+  const gens={
+    tabell:()=>genSubnetFields(level,full), vilket:()=>genWhichSubnet(level), prefix:genPrefix,
+    hosts:genMaskForHosts, tilldelbar:genAssignable, topologi:genTopology,
+    hostsmetod:genHostsMethod, topometod:genTopoMethod, magisk:genMagic
+  };
+  const keys=types.length?types:Object.keys(gens);
+  const q=[]; for(let i=0;i<count;i++) q.push(gens[keys[i%keys.length]]());
+  return shuffle(q);
+}
+
+/* ============ UI ============ */
+const app=document.getElementById('app');
+const S={qs:[],i:0,score:0,results:[],done:false,title:'',redo:null};
+
+function home(){
+  S.qs=[];
+  app.innerHTML=`
+  <h1>Nätverksprov</h1>
+  <p class="sub">Övningsprov inför teoriprovet. Cisco IOS, IPv4-subnätting, DHCPv4 och statisk routing (Lektion 1–4). Allt rättas direkt, och subnätting räknar du själv.</p>
+  <div class="card"><h2>Välj prov</h2>
+    <div class="grid">
+      <button class="menu" data-m="mixed"><b>Blandat teoriprov</b><span>30 frågor från alla lektioner</span></button>
+      <button class="menu" data-m="L1"><b>Lektion 1: Cisco IOS</b><span>Flerval och kommandon</span></button>
+      <button class="menu" data-m="L2"><b>Lektion 2: Subnätting</b><span>Teori och uträkningar</span></button>
+      <button class="menu" data-m="L3"><b>Lektion 3: DHCPv4</b><span>DORA, relay, kommandon</span></button>
+      <button class="menu" data-m="L4"><b>Lektion 4: Statisk routing</b><span>Routes, default route, koder</span></button>
+      <button class="menu" data-m="cmd"><b>Kommandon</b><span>Skriv kommandot själv</span></button>
+      <button class="menu" data-m="subnet"><b>Subnätting: räkna själv</b><span>Slumpade uppgifter, välj nivå</span></button>
+    </div>
+  </div>
+  <div class="card" id="opts" hidden></div>
+  <p class="muted" style="font-size:.85rem">Tips: Tryck Enter för att rätta och för att gå till nästa fråga. Kommandon får förkortas (t.ex. <code>copy run start</code>).</p>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choose(b.dataset.m));
+}
+function choose(m){
+  const o=document.getElementById('opts'); o.hidden=false;
+  if(m==='subnet'){
+    o.innerHTML=`<h2>Subnätting: inställningar</h2>
+    <div class="row" style="margin-bottom:10px"><label>Nivå <select id="lvl"><option value="lätt">Lätt (klass C)</option><option value="medel" selected>Medel (klass B och C)</option><option value="svår">Svår (A, B och C)</option></select></label>
+    <label>Antal <select id="cnt"><option>10</option><option selected>20</option><option>40</option></select></label></div>
+    <div class="opts" style="margin-bottom:10px">
+      <label><input type="checkbox" value="tabell" checked> Hela tabellen</label>
+      <label><input type="checkbox" value="vilket" checked> Vilket subnät</label>
+      <label><input type="checkbox" value="prefix" checked> Prefix ↔ mask</label>
+      <label><input type="checkbox" value="hosts" checked> Mask för antal hosts</label>
+      <label><input type="checkbox" value="tilldelbar" checked> Tilldelbara adresser</label>
+      <label><input type="checkbox" value="topologi" checked> Mask för LAN och hosts</label>
+      <label><input type="checkbox" value="magisk" checked> Magiska listan</label>
+      <label><input type="checkbox" value="hostsmetod" checked> Räkna ut hosts mask för mask</label>
+      <label><input type="checkbox" value="topometod" checked> Räkna subnät och hosts mask för mask</label>
+    </div>
+    <label class="opts"><input type="checkbox" id="full" checked> Ta med subnätbitar, antal subnät, hostbitar och hosts i tabellen</label><br><br>
+    <button class="primary" id="go">Starta</button>`;
+    document.getElementById('go').onclick=()=>{
+      const types=[...o.querySelectorAll('.opts input[value]:checked')].map(x=>x.value);
+      start('Subnätting',buildSubnet(document.getElementById('lvl').value,+document.getElementById('cnt').value,document.getElementById('full').checked,types));
+    };
+    o.scrollIntoView({behavior:'smooth'}); return;
+  }
+  if(m==='mixed'){ start('Blandat teoriprov',buildMixed(30)); return; }
+  if(m==='cmd'){ start('Kommandon',shuffle(CMDS).slice(0,20)); return; }
+  const names={L1:'Lektion 1: Cisco IOS',L2:'Lektion 2: Subnätting',L3:'Lektion 3: DHCPv4',L4:'Lektion 4: Statisk routing'};
+  start(names[m],buildLesson(m,20));
+}
+function start(title,qs){ S.title=title; S.qs=qs; S.i=0; S.score=0; S.results=[]; S.done=false; render(); window.scrollTo(0,0); }
+
+function render(){
+  if(S.i>=S.qs.length) return finish();
+  const q=S.qs[S.i]; q.shuf = q.shuf || (q.opts?shuffle(q.opts):null); q.state=null;
+  const pct=Math.round(S.i/S.qs.length*100);
+  let body='';
+  if(q.kind==='mcq'||q.kind==='multi'){
+    body=q.shuf.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${q.kind==='multi'?'☐':String.fromCharCode(65+j)}</span><span>${esc(o.text)}</span></button>`).join('');
+    if(q.kind==='multi') body='<p class="muted" style="margin:0 0 8px">Flera kan vara rätt.</p>'+body;
+  } else if(q.kind==='fields'){
+    body=(q.given.length?`<div class="given">${q.given.map(g=>`<div><span class="muted">${g[0]}</span><b class="mono">${esc(g[1])}</b></div>`).join('')}</div>`:'')+
+      q.fields.map((f,j)=>(f.group&&(j===0||q.fields[j-1].group!==f.group)?`<h4 class="grp mono">${esc(f.group)}</h4>`:'')+`<label class="f"><span>${f.label}</span>${f.type==='sel'?`<select data-f="${j}"><option value="">Välj…</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" data-f="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.type==='ip'?'0.0.0.0':f.type==='int'?'tal':f.type==='prefix'?'/24':f.type==='bin'?'11111111.11111111.11111111.00000000':'mask eller /prefix'}">`}<span class="mark"></span></label>`).join('');
+  } else if(q.kind==='cmd'){
+    body=`<label class="f" style="grid-template-columns:1fr"><input type="text" data-f="0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv kommandot"></label>`;
+  }
+  app.innerHTML=`
+    <div class="row" style="justify-content:space-between"><b>${esc(S.title)}</b><span class="muted">Fråga ${S.i+1} av ${S.qs.length} · ${S.score} rätt</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <span class="chip">${q.cat}</span>
+      <p style="margin:10px 0 12px">${q.prompt}</p>
+      <div id="tipbox" class="tip" hidden></div>
+      <div id="ans">${body}</div>
+      <div id="fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="primary" id="check">Rätta</button>
+        ${q.tip?'<button id="tip">Tips</button>':''}
+        <button id="skip">Visa svar</button>
+        <button id="quit" style="margin-left:auto">Avsluta</button>
+      </div>
+    </div>`;
+  document.getElementById('check').onclick=check;
+  document.getElementById('skip').onclick=()=>check(true);
+  const tipBtn=document.getElementById('tip');
+  if(tipBtn) tipBtn.onclick=()=>{ const box=document.getElementById('tipbox'); if(box.hidden){ box.innerHTML='<b>Så tänker du:</b>'+q.tip; box.hidden=false; tipBtn.textContent='Dölj tips'; } else { box.hidden=true; tipBtn.textContent='Tips'; } };
+  document.getElementById('quit').onclick=()=>{ if(confirm('Avsluta provet och visa resultatet hittills?')){S.qs=S.qs.slice(0,S.i);finish();} };
+  if(q.kind==='mcq'||q.kind==='multi'){
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(q.state) return;
+      if(q.kind==='mcq'){ app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }
+      else { b.classList.toggle('sel'); b.querySelector('.k').textContent=b.classList.contains('sel')?'☑':'☐'; }
+    });
+  } else {
+    const ins=[...app.querySelectorAll('[data-f]')];
+    ins.forEach((inp,j)=>inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(j<ins.length-1&&!q.state) ins[j+1].focus(); else (q.state?next():check()); } }));
+    ins[0].focus();
+  }
+}
+function fieldOk(f,s){
+  s=String(s).trim();
+  if(f.type==='ip'){ const v=ipToInt(s); return v!==null&&v===f.val; }
+  if(f.type==='int'){ const t=s.replace(/[\s, ]/g,''); return /^\d+$/.test(t)&&+t===f.val; }
+  if(f.type==='prefix'){ const m=s.match(/^\/?(\d{1,2})$/); return !!m&&+m[1]===f.val; }
+  if(f.type==='mask'){ const v=parseMask(s); return v!==null&&v===maskInt(f.val); }
+  if(f.type==='bin'){
+    const t=s.replace(/[.\s]/g,''); const want=maskInt(f.val).toString(2).padStart(32,'0');
+    return /^[01]+$/.test(t)&&(t===want||(t.length===8&&t===want.slice(24)));
+  }
+  if(f.type==='sel'){ return s===f.val; }
+  return false;
+}
+function fieldShow(f){
+  if(f.type==='ip') return intToIp(f.val);
+  if(f.type==='int') return f.val.toLocaleString('sv-SE');
+  if(f.type==='prefix') return '/'+f.val;
+  if(f.type==='mask') return maskStr(f.val)+' (/'+f.val+')';
+  if(f.type==='bin') return binIp(maskInt(f.val));
+  if(f.type==='sel') return f.val;
+}
+function check(giveUp){
+  const q=S.qs[S.i];
+  if(q.state){ return next(); }
+  let ok=false, answerHtml='';
+  if(giveUp===true) giveUp=true; else giveUp=false;
+  if(q.kind==='mcq'){
+    const sel=app.querySelector('.opt.sel');
+    if(!sel&&!giveUp){ flash('Välj ett alternativ först.'); return; }
+    const j=sel?+sel.dataset.j:-1;
+    ok=!giveUp && q.shuf[j].right;
+    app.querySelectorAll('.opt').forEach((b,x)=>{ if(q.shuf[x].right) b.classList.add('right'); else if(x===j) b.classList.add('wrong'); });
+  } else if(q.kind==='multi'){
+    const sels=[...app.querySelectorAll('.opt')].map(b=>b.classList.contains('sel'));
+    if(!giveUp&&!sels.some(Boolean)){ flash('Välj minst ett alternativ.'); return; }
+    ok=!giveUp && q.shuf.every((o,x)=>o.right===sels[x]);
+    app.querySelectorAll('.opt').forEach((b,x)=>{
+      const o=q.shuf[x]; b.classList.remove('sel'); b.querySelector('.k').textContent=o.right?'☑':'☐';
+      if(o.right) b.classList.add('right'); else if(sels[x]) b.classList.add('wrong');
+      b.insertAdjacentHTML('beforeend',`<span class="muted" style="margin-left:auto">${o.why==='host'?'giltig host':o.why}</span>`);
+    });
+  } else if(q.kind==='fields'){
+    const ins=[...app.querySelectorAll('[data-f]')];
+    if(!giveUp&&ins.every(i=>!i.value.trim())){ flash('Fyll i ditt svar först.'); return; }
+    let all=true;
+    ins.forEach((inp,j)=>{
+      const f=q.fields[j], good=!giveUp&&fieldOk(f,inp.value);
+      all=all&&good;
+      inp.classList.add(good?'ok':'bad'); if(inp.tagName==='SELECT') inp.disabled=true; else inp.readOnly=true;
+      const mk=inp.parentElement.querySelector('.mark');
+      mk.textContent=good?'✓':'✗'; mk.style.color=good?'var(--ok)':'var(--bad)';
+      if(!good) inp.insertAdjacentHTML('afterend',`<span class="mono" style="grid-column:2/4;color:var(--ok)">Rätt: ${esc(fieldShow(f))}</span>`);
+    });
+    ok=all;
+  } else if(q.kind==='cmd'){
+    const inp=app.querySelector('input[type=text]');
+    if(!giveUp&&!inp.value.trim()){ flash('Skriv ett kommando först.'); return; }
+    ok=!giveUp && q.accept.some(a=>cmdMatch(inp.value,a));
+    inp.classList.add(ok?'ok':'bad'); inp.readOnly=true;
+    answerHtml=`<div style="margin-top:8px">Rätt svar: <code>${esc(q.accept[0].replace(/(^| )=/g,'$1'))}</code></div>`;
+  }
+  q.state=ok?'ok':'bad';
+  if(ok) S.score++;
+  S.results.push({q,ok});
+  const fb=document.getElementById('fb');
+  fb.innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?'Rätt!':(giveUp?'Så här ser svaret ut':'Inte riktigt')}</h3>${answerHtml}
+    ${q.explain?`<details ${ok?'':'open'} style="margin-top:6px"><summary>${q.kind==='fields'||q.kind==='multi'||(q.kind==='mcq'&&q.cat==='Subnätting')?'Så räknar du':'Förklaring'}</summary>${q.explain}</details>`:''}</div>`;
+  const b=document.getElementById('check'); b.textContent=S.i+1>=S.qs.length?'Se resultat':'Nästa'; b.onclick=next;
+  document.getElementById('skip').disabled=true;
+  if(!app.querySelector('input[type=text]')) b.focus();
+}
+function flash(msg){
+  const fb=document.getElementById('fb'); fb.innerHTML=`<div class="fb bad">${msg}</div>`;
+}
+function next(){ S.i++; render(); window.scrollTo(0,0); }
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!S.qs.length||S.done) return;
+  const q=S.qs[S.i]; if(!q) return;
+  if(e.target.closest('#tools')) return;
+  if(e.target.matches('input[type=text]')) return;
+  if(e.target.matches('button')&&!e.target.classList.contains('opt')) return;
+  e.preventDefault(); q.state?next():check();
+});
+function finish(){
+  S.done=true;
+  const n=S.results.length, pct=n?Math.round(S.score/n*100):0;
+  const msg=pct>=90?'Mycket bra, du är redo.':pct>=75?'Bra jobbat. Titta på det du missade.':pct>=50?'På god väg. Träna mer på det du missade.':'Fortsätt öva, gå igenom häftet och kör om.';
+  const wrong=S.results.filter(r=>!r.ok);
+  app.innerHTML=`<h1>Resultat</h1><div class="card"><div class="muted">${esc(S.title)}</div><div class="big">${S.score} / ${n} <span class="muted" style="font-size:1.1rem">(${pct}%)</span></div><p>${msg}</p>
+    <div class="row"><button class="primary" id="again">Nytt prov</button>${wrong.length?`<button id="redo">Träna på de ${wrong.length} felen</button>`:''}<button id="menu">Meny</button></div></div>
+    ${wrong.length?`<div class="card"><h2>Det du missade</h2>${wrong.map(r=>`<div class="review"><span class="chip">${r.q.cat}</span> ${r.q.prompt}<div class="muted" style="margin-top:4px">${summary(r.q)}</div></div>`).join('')}</div>`:''}`;
+  document.getElementById('again').onclick=()=>choose(S.title.startsWith('Blandat')?'mixed':S.title.startsWith('Kommandon')?'cmd':S.title.startsWith('Subnätting')?'subnet':S.title.startsWith('Lektion 1')?'L1':S.title.startsWith('Lektion 2')?'L2':S.title.startsWith('Lektion 3')?'L3':'L4');
+  const rd=document.getElementById('redo'); if(rd) rd.onclick=()=>start('Träna på felen',shuffle(wrong.map(r=>{ const q=r.q; q.shuf=null; q.state=null; return q; })));
+  document.getElementById('menu').onclick=home;
+}
+function summary(q){
+  if(q.kind==='mcq') return 'Rätt: '+esc(q.opts.find(o=>o.right).text);
+  if(q.kind==='multi') return 'Rätt: '+q.opts.filter(o=>o.right).map(o=>esc(o.text)).join(', ');
+  if(q.kind==='fields') return 'Rätt: '+q.fields.map(f=>f.label+' '+esc(fieldShow(f))).join(' · ');
+  if(q.kind==='cmd') return 'Rätt: <code>'+esc(q.accept[0].replace(/(^| )=/g,'$1'))+'</code>';
+  return '';
+}
+/* ===== Tips: så tänker du enklast ===== */
+function intervalHtml(p){
+  const k=p%8===0?p/8-1:Math.floor(p/8), bits=p-8*k, step=Math.pow(2,8-bits), maskOct=(maskInt(p)>>>(24-8*k))&255;
+  const ex=maskOct===192?'255.255.255.224 börjar subnäten på 0, 32, 64, 96 …, så avståndet (intervallet) är 32':'255.255.255.192 börjar subnäten på 0, 64, 128, 192, så avståndet (intervallet) är 64';
+  const intro=`<b>Intervall</b> = hur långt det är mellan två subnät.<br><span class="muted">Exempel: med ${ex}.</span>`;
+  if(p%8===0) return `${intro}<br>Masken <code>${maskStr(p)}</code> slutar på en hel oktett (255), så intervallet är <b>1</b> i oktett ${k+1}.`;
+  return `${intro}<br>Titta på masken <code>${maskStr(p)}</code>. Oktett ${k+1} är den som varken är 255 eller 0, den har värdet <b>${maskOct}</b>.<br>Räkna <b>256 − ${maskOct} = ${step}</b>. Subnäten börjar alltså på 0, ${step}, ${2*step}, ${3*step}, ${4*step} …<br><span class="muted">Annat sätt: skriv ${maskOct} binärt (<code>${bin8(maskOct)}</code>). Bitvärdet där den sista ettan står är intervallet: ${step}.</span>`;
+}
+function tipSubnet(ip,p,full,all){
+  const cp=classPrefix(ip>>>24), cls=className(ip>>>24);
+  const k=p%8===0?p/8-1:Math.floor(p/8), bits=p-8*k, step=Math.pow(2,8-bits);
+  const oct=(ip>>>(24-8*k))&255;
+  let s=`<ol>
+  <li>${intervalHtml(p)}</li>
+  <li><b>Nätverksadress.</b> Oktetterna före oktett ${k+1} skriver du av från IP-adressen. Oktetterna efter blir 0.<br>I oktett ${k+1} har IP-adressen värdet ${oct}. Leta upp det största talet i raden ovan (0, ${step}, ${2*step} …) som inte är större än ${oct}.<br><span class="muted">Snabbt: dela ${oct} med ${step}, ta bara heltalet och gångra tillbaka med ${step}.</span></li>`;
+  if(all) s+=`
+  <li><b>Broadcast</b> = sista adressen i subnätet, alltså strax före nästa subnät.<br>Oktetterna efter oktett ${k+1} blir 255. I oktett ${k+1} tar du nätverksvärdet + ${step} − 1.</li>
+  <li><b>Första host</b> = nätverksadressen + 1.<br><b>Sista host</b> = broadcast − 1.</li>`;
+  if(full) s+=`
+  <li><b>Bitar och antal.</b><br>Subnätbitar = ${p} − ${cp} (klass ${cls} har /${cp}). Antal subnät = 2<sup>subnätbitar</sup>.<br>Hostbitar = 32 − ${p}. Antal hosts = 2<sup>hostbitar</sup> − 2.<br><span class="muted">Slå upp tvåpotenserna i verktygen.</span></li>`;
+  return s+'</ol>';
+}
+const TIP_PREFIX=`<ol><li>Slash till mask: dra bort närmaste 8, 16 eller 24 som inte är större. Resten är antal ettor i nästa oktett, slå upp den i magiska listan (3 ettor = 224, 4 = 240, 5 = 248 …). Hela oktetter före är 255, efter är 0.</li><li>Mask till slash: varje 255 är 8 ettor. Oktetten som inte är 255 eller 0 slår du upp i magiska listan, och sedan adderar du.</li></ol>`;
+const TIP_MAGIC=`<ol><li>Bitvärdena är 128, 64, 32, 16, 8, 4, 2, 1.</li><li>Antal ettor är hur många av de första bitvärdena du adderar: 1 etta = 128, 2 = 128+64 = 192, 3 = 128+64+32 = 224 och så vidare. Så 8 ettor = 255.</li><li>Mönster: 128, 192, 224, 240, 248, 252, 254, 255. Varje steg lägger till hälften av förra tillskottet.</li></ol>`;
+function tipAssign(p){ return `<ol><li>${intervalHtml(p)}</li><li>Skriv subnätets början (nätverksadressen) och slut (nätverksadress + intervall − 1).</li><li>Första adressen är nätverksadress och sista är broadcast, och ingen av dem kan tilldelas.</li><li>Adressen precis före subnätet och den precis efter tillhör andra subnät. Allt däremellan är giltiga hosts.</li></ol>`; }
+function tipHosts(N){ return `<ol><li>Prova hostbitar uppåt och räkna 2<sup>h</sup> − 2: 2, 6, 14, 30, 62, 126, 254, 510 …</li><li>Stanna vid första värdet som är minst ${N}. Antal hostbitar är nollorna i masken.</li><li>Prefix = 32 − hostbitar. Gör om prefixet till mask med magiska listan.</li><li>Den minsta masken som räcker ger flest subnät.</li></ol>`; }
+function tipMethod(){ return `<ol><li>Skriv masken binärt (ettor först, nollor sist) och räkna nollorna: det är hostbitarna.</li><li>Räkna 2<sup>hostbitar</sup> − 2 och jämför med kravet.</li><li>Subnätbitar = 8 − hostbitar (originalmask /24). Antal subnät = 2<sup>subnätbitar</sup>.</li><li>Välj masken som uppfyller <b>alla</b> krav. Om flera passar väljer du den som ligger närmast kravet.</li></ol>`; }
+(function(){
+  const gsf=genSubnetFields; genSubnetFields=(lv,full)=>{ const q=gsf(lv,full); q.tip=tipSubnet(q.ip,q.p,full,true); return q; };
+  const gws=genWhichSubnet; genWhichSubnet=lv=>{ const q=gws(lv); q.tip=tipSubnet(q.ip,q.p,false,false); return q; };
+  const gp=genPrefix; genPrefix=()=>{ const q=gp(); q.tip=TIP_PREFIX; return q; };
+  const gm=genMagic; genMagic=()=>{ const q=gm(); q.tip=TIP_MAGIC; return q; };
+  const ga=genAssignable; genAssignable=()=>{ const q=ga(); q.tip=tipAssign(+q.prompt.match(/\/(\d+)<\/code>/)[1]); return q; };
+  const gh=genMaskForHosts; genMaskForHosts=()=>{ const q=gh(); q.tip=tipHosts(+q.prompt.match(/<b>(\d+)<\/b>/)[1]); return q; };
+  const gt=genTopology; genTopology=()=>{ const q=gt(); q.tip=tipMethod(); return q; };
+  const ghm=genHostsMethod; genHostsMethod=()=>{ const q=ghm(); q.tip=tipMethod(); return q; };
+  const gtm=genTopoMethod; genTopoMethod=()=>{ const q=gtm(); q.tip=tipMethod(); return q; };
+})();
+initTools();
+setTools(window.innerWidth>=1100);
+home();
+window.__t={calcExpr,d2b,b2d,genMagic,genHostsMethod,genTopoMethod,ipToInt,intToIp,maskInt,subnetInfo,genSubnetFields,genWhichSubnet,genPrefix,genMaskForHosts,genAssignable,genTopology,fieldOk,cmdMatch,BANK,CMDS,CMD_ALL:CMDS,buildMixed,buildLesson,buildSubnet,mc};
+</script>
+</body>
+</html>
