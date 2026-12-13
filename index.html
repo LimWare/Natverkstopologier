@@ -1108,7 +1108,7 @@ function study(key,onlyImp){
 /* ============ Fusklapp ============ */
 function cheat(){
   stopTimer(); S.qs=[]; S.done=false; toolsBtn.hidden=false;
-  const pw=[]; for(let n=1;n<=12;n++) pw.push(`<tr><td>${n}</td><td>${Math.pow(2,n)}</td><td>${Math.pow(2,n)-2}</td></tr>`);
+  const pw=[]; for(let n=1;n<=24;n++) pw.push(`<tr><td>${n}</td><td>${Math.pow(2,n).toLocaleString('sv-SE')}</td><td>${(Math.pow(2,n)-2).toLocaleString('sv-SE')}</td></tr>`);
   app.innerHTML=`<div class="qwrap"><div class="qhead"><div class="row" style="justify-content:space-between"><b>Fusklapp</b><span class="row"><button class="primary" id="prt">Skriv ut / spara som PDF</button><button id="back">Meny</button></span></div></div>
   <div class="qbody card cheat">
    <div class="cols">
@@ -1116,7 +1116,7 @@ function cheat(){
     <p>Bitvärden: <b>128 64 32 16 8 4 2 1</b></p></section>
     <section><h3>Tvåpotenser</h3><table class="t"><tr><th>n</th><th>2<sup>n</sup></th><th>2<sup>n</sup>−2</th></tr>${pw.join('')}</table></section>
     <section><h3>Formler</h3><ul><li>Subnätbitar = ny prefix − klassprefix</li><li>Antal subnät = 2<sup>subnätbitar</sup></li><li>Hostbitar = 32 − prefix</li><li>Hosts = 2<sup>hostbitar</sup> − 2</li><li>Intervall = 256 − maskvärde (i oktetten som varken är 255 eller 0)</li><li>Första host = nätverk + 1, sista = broadcast − 1</li><li>Broadcast = nästa subnät − 1</li></ul>
-    <h3>Klasser</h3><ul><li>A: 1–126, /8</li><li>B: 128–191, /16</li><li>C: 192–223, /24</li></ul></section>
+    <h3>Klasser</h3><ul><li>A: 1–126, /8, 24 hostbitar</li><li>B: 128–191, /16, 16 hostbitar</li><li>C: 192–223, /24, 8 hostbitar</li></ul></section>
     <section><h3>Subnätting i steg</h3><ol><li>Skriv masken, hitta intervallet (256 − maskvärde).</li><li>Hitta största multipeln av intervallet ≤ IP-värdet i den oktetten: nätverksadressen.</li><li>Broadcast = nätverk + intervall − 1.</li><li>Host = nätverk+1 till broadcast−1.</li></ol></section>
     <section><h3>IOS-lägen</h3><ul><li><code>Router&gt;</code> User EXEC</li><li><code>Router#</code> Privileged EXEC (<code>enable</code>)</li><li><code>Router(config)#</code> global (<code>configure terminal</code>)</li><li><code>Router(config-if)#</code> interface</li><li><code>Ctrl+Z</code> tillbaka till #, <code>exit</code> ett steg upp</li></ul>
     <h3>Minnen</h3><ul><li>Flash: IOS, icke-flyktigt</li><li>RAM: running-config, routingtabell, ARP, flyktigt</li><li>NVRAM: startup-config</li><li>ROM: bootstrap, POST, ROMmon</li></ul></section>
