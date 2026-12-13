@@ -163,6 +163,7 @@ details.pg summary{color:var(--text);padding:4px 0}
 }
 @media(max-width:520px){.qbar{gap:6px}.qbar button{padding:8px 10px}.qbar button.primary{min-width:0;padding:8px 16px}.qbar #quit{margin-left:0!important}}
 
+.hl{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -887,12 +888,14 @@ function render(){
       <span class="chip">${CAT_NAMES[q.cat]||q.cat}</span>
       <div class="prompt">${q.prompt}</div>
       <div id="tipbox" class="tip" hidden></div>
+      <div id="helpbox" class="tip" hidden></div>
       <div id="ans">${body}</div>
       <div id="fb"></div>
     </div>
     <div class="qbar">
       <button class="primary" id="check">${exam?(S.i+1>=S.qs.length?'Lämna in':'Svara och gå vidare'):'Rätta'}</button>
       ${q.tip&&!exam?'<button id="tip">Tips</button>':''}
+      ${(q.kind==='cmd'||q.kind==='script')&&!exam?'<button id="qm">? Hjälp</button>':''}
       <button id="skip">${exam?'Hoppa över':'Visa svar'}</button>
       <button id="quit" style="margin-left:auto">Avsluta</button>
     </div>
@@ -902,6 +905,8 @@ function render(){
   document.getElementById('skip').onclick=()=>check(true);
   const tipBtn=document.getElementById('tip');
   if(tipBtn) tipBtn.onclick=()=>{ const box=document.getElementById('tipbox'); if(box.hidden){ box.innerHTML='<b>Så tänker du:</b>'+q.tip; box.hidden=false; tipBtn.textContent='Dölj tips'; } else { box.hidden=true; tipBtn.textContent='Tips'; } };
+  const qm=document.getElementById('qm'); if(qm) qm.onclick=()=>{ const hb=document.getElementById('helpbox'); if(hb.hidden) showHelp(q); else hb.hidden=true; };
+  if(!exam&&(q.kind==='cmd'||q.kind==='script')){ const el=q.kind==='cmd'?app.querySelector('input[data-f]'):document.getElementById('scr'); el.addEventListener('input',()=>{ const ln=el.value.split('\n').pop(); const m=ln.match(/^(?:.*[>#]\s*)?(.*?)\s*\?$/); if(m){ el.value=el.value.slice(0,el.value.length-ln.length)+(m[1]||''); showHelp(q,m[1]); } }); }
   document.getElementById('quit').onclick=()=>{ if(confirm('Avsluta provet och visa resultatet?')){ if(!exam) S.qs=S.qs.slice(0,S.i); finish(); } };
   if(q.kind==='mcq'||q.kind==='multi'){
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -1044,6 +1049,38 @@ function summary(q){
   if(q.kind==='cmd') return 'Rätt: <code>'+esc(q.accept[0].replace(/(^| )=/g,'$1'))+'</code>';
   if(q.kind==='script') return 'Rätt: '+q.expected.map(e=>'<code>'+esc(e.accept[0].replace(/(^| )=/g,'$1'))+'</code>').join('<br>');
   return '';
+}
+
+
+/* ===== ?-hjälp: kommandon i aktuellt läge (som i riktiga IOS) ===== */
+const HELP_MODES={
+ 'user':{n:'User EXEC  Router>',c:['enable','ping','traceroute','show','exit']},
+ 'priv':{n:'Privileged EXEC  Router#',c:['configure terminal','show running-config','show startup-config','show ip interface brief','show ip route','show interfaces','show version','show ip dhcp binding','show ip dhcp pool','copy running-config startup-config','erase startup-config','reload','ping','traceroute','disable','exit']},
+ 'conf':{n:'Global configuration  Router(config)#',c:['hostname','enable secret','enable password','service password-encryption','banner motd','no ip domain-lookup','interface','line console 0','line vty 0 4','ip route','ip dhcp pool','ip dhcp excluded-address','exit','end']},
+ 'if':{n:'Interface  Router(config-if)#',c:['ip address','ip address dhcp','ip helper-address','description','no shutdown','shutdown','exit']},
+ 'line':{n:'Line  Router(config-line)#',c:['password','login','exec-timeout','exit']},
+ 'dhcp':{n:'DHCP-pool  Router(dhcp-config)#',c:['network','default-router','dns-server','domain-name','lease','exit']}
+};
+function helpMode(prompt){
+  const t=prompt.toLowerCase();
+  if(/dhcp-pool|dhcp pool|dhcp-konfig/.test(t)&&/pool/.test(t)&&/inne i|i poolen|pool-läge/.test(t)) return 'dhcp';
+  if(/interface|gränssnitt/.test(t)&&/(inne i|i interface|config-if)/.test(t)) return 'if';
+  if(/(config-line|linjen|line)/.test(t)&&/inne i|i line/.test(t)) return 'line';
+  if(/global config/.test(t)) return 'conf';
+  if(/privileged|exec/.test(t)) return 'priv';
+  return 'conf';
+}
+function showHelp(q,filter){
+  const box=document.getElementById('helpbox'); if(!box) return;
+  let cur=box.dataset.m||helpMode(q.prompt.replace(/<[^>]+>/g,' '));
+  const f=(filter||'').trim().toLowerCase();
+  if(f&&!HELP_MODES[cur].c.some(c=>c.startsWith(f))){ const k=Object.keys(HELP_MODES).find(k=>HELP_MODES[k].c.some(c=>c.startsWith(f))); if(k) cur=k; }
+  box.dataset.m=cur;
+  box.innerHTML='<div class="row" style="margin-bottom:6px">'+Object.keys(HELP_MODES).map(k=>`<button class="tab ${k===cur?'on':''}" data-hm="${k}">${HELP_MODES[k].n.split('  ')[0]}</button>`).join('')+'</div>'
+   +`<div class="muted" style="margin-bottom:4px">Kommandon i <b>${esc(HELP_MODES[cur].n)}</b> (så som <code>?</code> visar i IOS):</div>`
+   +'<div class="hl">'+HELP_MODES[cur].c.filter(c=>!f||c.startsWith(f)).map(c=>`<code>${esc(c)}</code>`).join('')+'</div>';
+  box.hidden=false;
+  box.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{ box.dataset.m=b.dataset.hm; showHelp(q,filter); });
 }
 
 /* ============ Studera (skolmaterialet per lektion) ============ */
