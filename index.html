@@ -1106,15 +1106,26 @@ function study(key,onlyImp){
 }
 
 /* ============ Fusklapp ============ */
-function cheat(){
+function classTable(c){
+  const base={A:8,B:16,C:24}[c], rows=[];
+  for(let p=base+(c==='C'?0:0);p<=30;p++){ const sb=p-base, hb=32-p;
+    rows.push(`<tr><td>/${p}</td><td>${maskStr(p)}</td><td>${sb}</td><td>${Math.pow(2,sb).toLocaleString('sv-SE')}</td><td>${hb}</td><td>${(Math.pow(2,hb)-2).toLocaleString('sv-SE')}</td></tr>`); }
+  return `<h3>Klass ${c}: standardmask /${base}</h3><p class="muted" style="margin:0 0 4px">${{A:'Första oktett 1–126, nätdel = 8 bitar',B:'Första oktett 128–191, nätdel = 16 bitar',C:'Första oktett 192–223, nätdel = 24 bitar'}[c]}. Hostbitar utan subnätting: ${32-base}.</p>
+  <table class="t"><tr><th>Prefix</th><th>Mask</th><th>Subnätbitar</th><th>Antal subnät</th><th>Hostbitar</th><th>Hosts</th></tr>${rows.join('')}</table>`;
+}
+function cheat(cls){
+  cls=cls||'Alla';
   stopTimer(); S.qs=[]; S.done=false; toolsBtn.hidden=false;
-  const pw=[]; for(let n=1;n<=24;n++) pw.push(`<tr><td>${n}</td><td>${Math.pow(2,n).toLocaleString('sv-SE')}</td><td>${(Math.pow(2,n)-2).toLocaleString('sv-SE')}</td></tr>`);
-  app.innerHTML=`<div class="qwrap"><div class="qhead"><div class="row" style="justify-content:space-between"><b>Fusklapp</b><span class="row"><button class="primary" id="prt">Skriv ut / spara som PDF</button><button id="back">Meny</button></span></div></div>
+  const maxN={Alla:24,A:24,B:16,C:8}[cls];
+  const pw=[]; for(let n=1;n<=maxN;n++) pw.push(`<tr><td>${n}</td><td>${Math.pow(2,n).toLocaleString('sv-SE')}</td><td>${(Math.pow(2,n)-2).toLocaleString('sv-SE')}</td></tr>`);
+  const tabs=['Alla','A','B','C'].map(k=>`<button class="tab ${k===cls?'on':''}" data-c="${k}">${k==='Alla'?'Alla':'Klass '+k}</button>`).join('');
+  app.innerHTML=`<div class="qwrap"><div class="qhead"><div class="row" style="justify-content:space-between"><b>Fusklapp</b><span class="row"><button class="primary" id="prt">Skriv ut / spara som PDF</button><button id="back">Meny</button></span></div><div class="tabs">${tabs}</div></div>
   <div class="qbody card cheat">
    <div class="cols">
     <section><h3>Magiska listan</h3><table class="t"><tr><th>Oktett</th><th>Ettor</th><th>Intervall</th></tr>${[128,192,224,240,248,252,254,255].map(v=>`<tr><td>${v}</td><td>${MAGIC[v]}</td><td>${256-v||1}</td></tr>`).join('')}</table>
     <p>Bitvärden: <b>128 64 32 16 8 4 2 1</b></p></section>
-    <section><h3>Tvåpotenser</h3><table class="t"><tr><th>n</th><th>2<sup>n</sup></th><th>2<sup>n</sup>−2</th></tr>${pw.join('')}</table></section>
+    ${cls!=='Alla'?`<section style="grid-column:1/-1">${classTable(cls)}</section>`:''}
+    <section><h3>Tvåpotenser${cls!=='Alla'?' (klass '+cls+')':''}</h3><table class="t"><tr><th>n</th><th>2<sup>n</sup></th><th>2<sup>n</sup>−2</th></tr>${pw.join('')}</table></section>
     <section><h3>Formler</h3><ul><li>Subnätbitar = ny prefix − klassprefix</li><li>Antal subnät = 2<sup>subnätbitar</sup></li><li>Hostbitar = 32 − prefix</li><li>Hosts = 2<sup>hostbitar</sup> − 2</li><li>Intervall = 256 − maskvärde (i oktetten som varken är 255 eller 0)</li><li>Första host = nätverk + 1, sista = broadcast − 1</li><li>Broadcast = nästa subnät − 1</li></ul>
     <h3>Klasser</h3><ul><li>A: 1–126, /8, 24 hostbitar</li><li>B: 128–191, /16, 16 hostbitar</li><li>C: 192–223, /24, 8 hostbitar</li></ul></section>
     <section><h3>Subnätting i steg</h3><ol><li>Skriv masken, hitta intervallet (256 − maskvärde).</li><li>Hitta största multipeln av intervallet ≤ IP-värdet i den oktetten: nätverksadressen.</li><li>Broadcast = nätverk + intervall − 1.</li><li>Host = nätverk+1 till broadcast−1.</li></ol></section>
@@ -1150,6 +1161,7 @@ ip route 0.0.0.0 0.0.0.0 10.0.0.2</pre><ul><li>Next hop = recursive route, exit 
    </div>
   </div></div>`;
   document.getElementById('prt').onclick=()=>window.print();
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cheat(b.dataset.c));
   document.getElementById('back').onclick=home;
 }
 
