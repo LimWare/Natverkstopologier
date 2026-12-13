@@ -245,8 +245,8 @@ function prefixRange(cls,level){
   if(cls==='B') return [17,level==='lätt'?23:30];
   return [9,level==='lätt'?15:30];
 }
-function genSubnetFields(level,full){
-  const cls = level==='lätt' ? 'C' : level==='medel' ? pick(['C','C','B']) : pick(['C','B','A']);
+function genSubnetFields(level,full,force){
+  const cls = force ? force : level==='lätt' ? 'C' : level==='medel' ? pick(['C','C','B']) : pick(['C','B','A']);
   let ip,p,inf;
   do{
     const [lo,hi]=prefixRange(cls,level);
@@ -778,6 +778,7 @@ function home(){
   <p class="sub">Övningsprov inför teoriprovet: Cisco IOS, IPv4-subnätting, DHCPv4 och statisk routing (Lektion 1–4).</p>
   <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Studera materialet</h2><span class="muted">Alla lektioner och labbar, med Marwans ⭐ viktiga sidor markerade.</span></div><button class="primary" data-m="study">Öppna</button></div></div>
   <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">⭐ Viktiga sidor</h2><span class="muted">Frågor med svarsalternativ bara från Marwans viktiga sidor.</span></div><button class="primary" data-m="imp">Öva viktiga sidor</button></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Subnätta fritt</h2><span class="muted">Obegränsat med tabeller som "Beräkna subnätets värden". Välj klass och antal.</span></div><button class="primary" data-m="free">Öppna</button></div></div>
   <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Provläge</h2><span class="muted">Tidtagning och ingen rättning förrän i slutet. Verktyg, tips och hjälp finns kvar.</span></div><button class="primary" data-m="exam">Starta provläge</button></div></div>
   <div class="card"><h2>Träna</h2>
     <div class="grid">
@@ -845,6 +846,14 @@ function choose(m){
   if(m==='binar') return launch('Binärövning',()=>Array.from({length:15},genBinary));
   if(m==='cheat') return cheat();
   if(m==='study') return study('L1',false);
+  if(m==='free'){
+    open(`<h2>Subnätta fritt</h2><div class="row" style="margin-bottom:10px"><label>Klass <select id="fc"><option value="">Blandat (A, B, C)</option><option value="C">Klass C</option><option value="B">Klass B</option><option value="A">Klass A</option></select></label>
+      <label>Antal <select id="fn"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label></div>
+      <label class="opts"><input type="checkbox" id="ff" checked> Med subnätbitar, antal subnät, hostbitar och hosts</label><br><br><button class="primary" id="go">Starta</button>`);
+    document.getElementById('go').onclick=()=>{ const c=document.getElementById('fc').value, n=+document.getElementById('fn').value, full=document.getElementById('ff').checked;
+      launch('Subnätta fritt'+(c?' (klass '+c+')':''),()=>Array.from({length:n},()=>genSubnetFields('svår',full,c||pick(['C','B','A'])))); };
+    return;
+  }
   if(m==='imp') return launch('Viktiga sidor',()=>buildImportant(25));
   launch(names[m],()=>buildLesson(m,20));
 }
@@ -928,7 +937,7 @@ function render(){
 function fieldOk(f,s){
   s=String(s).trim();
   if(f.type==='ip'){ const v=ipToInt(s); return v!==null&&v===f.val; }
-  if(f.type==='int'){ const t=s.replace(/[\s, ]/g,''); return /^\d+$/.test(t)&&+t===f.val; }
+  if(f.type==='int'){ const t=s.replace(/[\s,\u00a0]/g,''); if(/^\d+$/.test(t)) return +t===f.val; if(/[-+*/^×÷−]/.test(t)){ try{ return Math.abs(calcExpr(t)-f.val)<1e-9; }catch(e){ return false; } } return false; }
   if(f.type==='prefix'){ const m=s.match(/^\/?(\d{1,2})$/); return !!m&&+m[1]===f.val; }
   if(f.type==='mask'){ const v=parseMask(s); return v!==null&&v===maskInt(f.val); }
   if(f.type==='bin'){
@@ -1344,7 +1353,7 @@ function tipTopoMethod(q){
   <li>För få subnät (&lt; ${n}) eller för få hosts (&lt; ${h})? Annars passar masken. Välj den som uppfyller båda och ligger närmast kraven.</li></ol>`;
 }
 (function(){
-  const gsf=genSubnetFields; genSubnetFields=(lv,full)=>{ const q=gsf(lv,full); q.tip=tipSubnet(q.ip,q.p,full,true); return q; };
+  const gsf=genSubnetFields; genSubnetFields=(lv,full,fc)=>{ const q=gsf(lv,full,fc); q.tip=tipSubnet(q.ip,q.p,full,true); return q; };
   const gws=genWhichSubnet; genWhichSubnet=lv=>{ const q=gws(lv); q.tip=tipSubnet(q.ip,q.p,false,false); return q; };
   const gp=genPrefix; genPrefix=()=>{ const q=gp(); q.tip=tipPrefix(q); return q; };
   const gm=genMagic; genMagic=()=>{ const q=gm(); q.tip=tipMagicQ(q); return q; };
