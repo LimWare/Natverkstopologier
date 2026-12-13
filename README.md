@@ -1,19 +1,18 @@
-# Nätverksprov
+# Nätverksprov (L1–L4)
 
-Självrättande övningsprov för Lektion 1–4: Cisco IOS, IPv4-subnätting, DHCPv4 och statisk routing.
+Självrättande övningsprov i nätverksteknik, en enda `index.html` utan beroenden. Allt körs i webbläsaren.
 
-- 79 flervalsfrågor och 27 kommandofrågor (kommandon får förkortas, t.ex. `copy run start`)
-- Slumpade subnätsuppgifter där du räknar själv (tabell, vilket subnät, prefix/mask, mask för antal hosts, tilldelbara adresser, mask för LAN och hosts)
-- Uppgifter där du räknar mask för mask som på tavlan (binärt, hostbitar, antal hosts, passar/passar inte) och en övning där du skriver magiska listan
-- Verktygspanel bredvid frågorna: miniräknare (skriv t.ex. `2^5-2`), anteckningsblock som sparas i webbläsaren, magisk lista, tvåpotenser och binär omvandlare
-- Lösningssteg visas efter varje fråga, och du kan träna om på de du missade
+**Hemsida:** https://limware.github.io/Natverkstopologier/
 
-Allt ligger i en enda fil, `index.html`, utan beroenden.
+## Innehåll
+- **Studera**: skolmaterialet per lektion (L1–L4, labbar, övningar) med Marwans ⭐ viktiga sidor markerade.
+- **Provläge**: tidtagning, ingen rättning förrän i slutet, inga tips eller verktyg.
+- **Träna** per lektion, blandat prov, kommandon, konfigurationsscenarier (flera rader), läsa `show ip route`, labbfrågor, binärövning.
+- **Subnätting**: slumpade uppgifter du räknar själv, med Tips-knapp, mask-för-mask-metoder och magiska listan.
+- **Statistik** per kategori (sparas i webbläsaren) och **Träna svagaste**.
+- **Verktyg**: miniräknare, anteckningar, magisk lista, tvåpotenser, binär omvandlare.
+- **Fusklapp** som kan skrivas ut eller sparas som PDF.
+- **Mobil och offline**: öppna sidan på mobilen och välj "Lägg till på hemskärmen". Fungerar offline efter första laddningen.
 
-## Publicera på GitHub Pages
-
-1. Skapa ett nytt repo och ladda upp `index.html` (och gärna den här filen).
-2. Settings → Pages → Source: "Deploy from a branch", Branch: `main`, mapp `/ (root)`.
-3. Efter någon minut finns provet på `https://<ditt-användarnamn>.github.io/<repo-namn>/`.
-
-Du kan också bara öppna `index.html` direkt i webbläsaren.
+## Publicera
+Settings → Pages → Deploy from a branch → `main` / (root).

@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5fd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Nätverksprov: övningsprov L1–L4</title>
 <style>
 :root{
@@ -22,7 +28,7 @@ aside#tools[hidden]{display:none}
 aside#tools details{border-top:1px solid var(--line);padding:8px 0}
 aside#tools details:first-of-type{border-top:0}
 aside#tools summary{font-weight:600;color:var(--text)}
-@media(max-width:1099px){
+@media(max-width:899px){
   aside#tools{position:fixed;left:8px;right:8px;bottom:58px;width:auto;max-height:68vh;margin:0;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 }
 #toolsbtn{position:fixed;right:14px;bottom:14px;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.25)}
@@ -89,6 +95,74 @@ input.bad{border-color:var(--bad);background:var(--bad-bg)}
 .muted{color:var(--muted)}
 select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
 details summary{cursor:pointer;color:var(--accent)}
+/* ===== En skärm + mobil ===== */
+html,body{height:100%}
+body{height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.layout{max-width:1280px;height:100dvh;padding:0 12px;align-items:stretch;gap:12px}
+main{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:10px 0;max-width:840px;-webkit-overflow-scrolling:touch}
+main>*{flex:none}
+main>.qwrap{flex:1 1 auto;min-height:0}
+aside#tools{position:static;max-height:none;height:calc(100dvh - 20px);margin:10px 0;overflow:auto}
+#toolsbtn{display:none}
+@media(max-width:899px){
+  #toolsbtn{display:block;bottom:calc(10px + env(safe-area-inset-bottom))}
+  aside#tools{position:fixed;height:auto;max-height:62dvh;left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom));margin:0}
+  main{padding-bottom:62px}
+  .layout{padding:0 10px}
+}
+@media(min-width:900px){#tclose{display:none}}
+h1{font-size:1.35rem;margin:4px 0}
+p.sub{margin:0 0 10px}
+.card{padding:14px;margin-bottom:10px}
+button{min-height:40px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+button.menu{padding:10px 12px;min-height:0}
+input[type=text],select,textarea{font-size:16px}
+.qwrap{display:flex;flex-direction:column;gap:8px}
+.qhead{flex:none}
+.qhead .bar{margin:6px 0 2px}
+.qbody{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0}
+.qbar{flex:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:2px}
+.qbar button.primary{min-width:120px}
+.prompt{margin:6px 0 10px}
+.opt{margin-bottom:6px;padding:9px 12px;min-height:44px}
+.fgrid{display:grid;grid-template-columns:1fr;gap:0 18px}
+@media(min-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid h4.grp{grid-column:1/-1}}
+.rt{grid-column:2/4;color:var(--ok);font-size:.85rem}
+@media(max-width:520px){.rt{grid-column:1}}
+.srow{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr 3em 3.5em;gap:8px;align-items:center;font-size:.9rem;margin:3px 0}
+.bar.sm{margin:0}
+.scr{min-height:150px}
+textarea.ok{border-color:var(--ok);background:var(--ok-bg)}
+textarea.bad{border-color:var(--bad);background:var(--bad-bg)}
+pre.exh,pre.src{background:var(--code);border-radius:8px;padding:8px 10px;overflow-x:auto;font:.85rem/1.4 ui-monospace,Menlo,Consolas,monospace;margin:6px 0;white-space:pre-wrap}
+pre.exh{white-space:pre}
+ul.chk{list-style:none;padding:0;margin:6px 0}
+ul.chk .y span{color:var(--ok);font-weight:700}
+ul.chk .n span{color:var(--bad);font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px}
+.tab{white-space:nowrap;padding:6px 12px;min-height:36px}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.imp-note{padding:8px 12px;border-radius:8px;background:var(--code);border-left:4px solid #e0a800;font-size:.9rem}
+details.pg{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:6px 10px}
+details.pg.imp{border-color:#e0a800;background:rgba(224,168,0,.08)}
+details.pg summary{color:var(--text);padding:4px 0}
+.star{font-weight:700;color:#b58100}
+@media(prefers-color-scheme:dark){.star{color:#f2c94c}}
+.cheat .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
+.cheat h3{margin:10px 0 4px;font-size:1rem}
+.cheat ul,.cheat ol{margin:4px 0;padding-left:18px}
+@media print{
+  body{height:auto;overflow:visible;background:#fff;color:#000}
+  .layout{display:block;height:auto;padding:0}
+  main{overflow:visible;height:auto;max-width:none;padding:0;display:block}
+  #tools,#toolsbtn,.qhead,.qbar,button{display:none!important}
+  .qwrap,.qbody{display:block;overflow:visible;height:auto;border:0;padding:0}
+  .cheat .cols{display:block;columns:2;column-gap:20px;font-size:10pt}
+  .cheat section{break-inside:avoid}
+}
+@media(max-width:520px){.qbar{gap:6px}.qbar button{padding:8px 10px}.qbar button.primary{min-width:0;padding:8px 16px}.qbar #quit{margin-left:0!important}}
+
 </style>
 </head>
 <body>
@@ -385,6 +459,7 @@ function initTools(){
   const conv=(id,fn)=>{ const i=tools.querySelector('#'+id), o=tools.querySelector('#'+id+'o'); i.addEventListener('input',()=>{ if(!i.value.trim()){o.innerHTML='&nbsp;';return;} try{ o.innerHTML='<b>'+fn(i.value)+'</b>'; }catch(e){ o.textContent='…'; } }); };
   conv('d2b',d2b); conv('b2d',b2d);
   tools.querySelector('#tclose').onclick=()=>setTools(false);
+  tools.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) tools.querySelectorAll('details').forEach(o=>{ if(o!==d) o.open=false; }); }));
 }
 function setTools(open){ tools.hidden=!open; toolsBtn.setAttribute('aria-expanded',String(open)); toolsBtn.textContent=open?'Dölj verktyg':'Verktyg'; }
 toolsBtn.onclick=()=>setTools(tools.hidden);
@@ -522,12 +597,118 @@ function cmdMatch(user,expected){
   });
 }
 
+/* ===== Fler frågor: labbar, DHCP-scenarier ===== */
+BANK.push(
+/* Lab 1 */
+mc('Lab','I Lab 1 kopplas PC1 till SW1. Vilken kabel och vilken port används?','Grön rak kabel till fa0/10',['Orange korskabel till fa0/24','Ljusblå konsolkabel till fa0/10','Mörkblå seriekabel till s0/0/0'],'PC1 går till SW1 fa0/10 och PC2 till SW1 fa0/20, båda med gröna raka kablar.'),
+mc('Lab','I Lab 1 kopplas SW1 till R1. Vilka portar används?','SW1 fa0/24 till R1 fa0/0',['SW1 fa0/10 till R1 s0/0/0','SW1 fa0/20 till R1 fa0/0','SW1 Console till R1 fa0/0'],''),
+mc('Lab','Vilken kabel används mellan R1 och R2 i Lab 1?','Mörkblå seriekabel (s0/0/0 till s0/0/0)',['Grön rak kabel','Orange korskabel','Ljusblå konsolkabel'],'Seriekabeln kräver HWIC-2T-modulen i båda routrarna.'),
+mc('Lab','Vilka kablar läggs på pegboarden i Lab 1?','3 gröna raka, 1 orange korskabel, 2 ljusblå konsolkablar och 1 mörkblå seriekabel',['2 gröna raka, 2 orange korskablar, 1 konsolkabel och 2 seriekablar','1 grön rak, 3 orange korskablar, 2 konsolkablar och 1 seriekabel','4 gröna raka och 2 konsolkablar'],''),
+mc('Lab','Vilken IP-konfiguration har PC1 i Lab 1?','192.168.1.10 /24, gateway 192.168.1.1',['192.168.1.20 /24, gateway 192.168.1.1','192.168.1.10 /24, gateway 192.168.1.10','192.168.10.1 /24, gateway 192.168.1.1'],''),
+mc('Lab','Vilken IP-konfiguration har PC2 i Lab 1?','192.168.1.20 /24, gateway 192.168.1.1',['192.168.1.10 /24, gateway 192.168.1.1','192.168.1.2 /24, gateway 192.168.1.20','192.168.1.20 /16, gateway 192.168.1.255'],''),
+mc('Lab','Vad kopplas PC1:s konsolkabel (RS-232) till i Lab 1?','SW1:s Console-port',['R1:s Console-port','SW1 fa0/10','R2 s0/0/0'],'PC2:s konsolkabel går till R1 och flyttas senare till R2.'),
+mc('Lab','Vilken port på datorn används för konsolkabeln?','RS-232 (seriell port)',['FastEthernet-porten','USB-C-porten','Auxiliary-porten'],''),
+mc('Lab','Hur öppnar du konsolen mot en router från en dator i Packet Tracer?','Klicka på datorn och välj Desktop, sedan Terminal',['Öppna Command Prompt och skriv telnet','Klicka på IP Configuration','Högerklicka på routern och välj Delete Device'],''),
+mc('Lab','Hur testar du att PC1 och PC2 når varandra?','Öppna Command Prompt och använd ping',['Öppna Terminal och skriv reload','Kontrollera att kabeln är grön','Använd show ip route'],''),
+mc('Lab','Hur tar du bort en kabel i Packet Tracers fysiska vy?','Högerklicka på kabeln och välj Delete Cable',['Dubbelklicka på porten','Tryck Esc','Högerklicka på switchen och välj Reload'],''),
+mc('Lab','Vilken modell har routrarna och switchen i Lab 1?','Routrar 1841 och switch 2960',['Routrar 2960 och switch 1841','Routrar 2911 och switch 3560','Två 2960-switchar'],''),
+/* Lab 2 */
+mc('Lab','Hur visas lösenordet i running-config efter enable password cisco (Lab 2)?','I klartext (nivå 0)',['Krypterat, nivå 5','Krypterat, nivå 7','Det visas inte alls'],''),
+mc('Lab','Hur visas lösenordet efter enable secret enpass (Lab 2)?','Krypterat (nivå 5)',['I klartext (nivå 0)','Som nivå 7','Det visas inte alls'],''),
+mc('Lab','Hur visas konsollinjens lösenord conpass efter service password-encryption?','Krypterat med nivå 7',['I klartext','Som nivå 5','Det tas bort'],''),
+mc('Lab','Varför körs no enable password innan enable secret i Lab 2?','För att ta bort det okrypterade lösenordet ur konfigurationen',['För att radera startup-config','För att stänga av privilegierat läge','För att aktivera Telnet'],''),
+mc('Lab','Vilka lösenord används i Lab 2?','Privilegierat läge enpass, konsol conpass, vty vtypass',['Privilegierat läge conpass, konsol enpass, vty vtypass','Privilegierat läge vtypass, konsol conpass, vty enpass','Alla tre är cisco'],''),
+mc('Lab','Varför ska man inte köra erase startup-config och reload i Lab 2 (del 8)?','Alla sparade konfigurationer försvinner',['Routern går sönder','Kommandona finns inte i Packet Tracer','De tar bort Packet Tracer-filen'],''),
+mc('Lab','Vilket bannermeddelande skapas i Lab 2?','ACCESS TO THIS ROUTER IS NOT ALLOWED!',['WELCOME TO R1','PASSWORD REQUIRED','ROUTER IS READY'],''),
+/* DHCP-scenarier */
+mc('L3','Klienten visar 169.254.x.x trots att DHCP finns i nätverket. Vad har hänt?','Klienten fick inget svar från en DHCP-server',['Servern gav klienten en statisk adress','Leasen är satt till infinite','Klienten använder loopback'],''),
+mc('L3','Klienterna ligger i ett annat subnät än DHCP-servern och får ingen adress. Vad saknas?','ip helper-address på routerns interface mot klienterna',['default-router i poolen','ip dhcp excluded-address','no ip domain-lookup'],''),
+mc('L3','En klient får routerns adress .1 trots att den redan är upptagen. Vad saknas troligen?','ip dhcp excluded-address för adressen',['ip helper-address','service password-encryption','enable secret'],'')
+);
+
+/* ===== Binärövning ===== */
+const TIP_BIN=`<ol><li>Bitvärdena från vänster är 128, 64, 32, 16, 8, 4, 2, 1.</li><li>Gå från vänster. Får bitvärdet plats i talet skriver du 1 och drar bort det. Annars skriver du 0.</li><li>Fortsätt tills du har åtta siffror.</li></ol>`;
+const TIP_BIN2=`<ol><li>Skriv bitvärdena 128 64 32 16 8 4 2 1 under siffrorna.</li><li>Addera bitvärdena där det står en etta.</li></ol>`;
+function binSteps(v){ let rem=v; return [128,64,32,16,8,4,2,1].map(b=>{ if(rem>=b){ rem-=b; return `${b} får plats: skriv 1 (kvar ${rem})`; } return `${b} får inte plats: skriv 0`; }); }
+function genBinary(){
+  const t=rnd(3), pool=[128,192,224,240,248,252,254,255,10,100,168,172,rint(1,254),rint(1,254),rint(1,254)];
+  if(t===0){
+    const v=pick(pool);
+    return {kind:'fields',cat:'Binärt',prompt:`Skriv <b>${v}</b> binärt (8 bitar).`,given:[],fields:[{label:'Binärt',type:'bin8',val:v}],tip:TIP_BIN,
+      explain:`<ul class="sol">${binSteps(v).map(x=>`<li>${x}</li>`).join('')}<li>Svar: <code>${bin8(v)}</code></li></ul>`};
+  }
+  if(t===1){
+    const v=pick(pool), parts=[128,64,32,16,8,4,2,1].filter((b,i)=>bin8(v)[i]==='1');
+    return {kind:'fields',cat:'Binärt',prompt:`Vad är <code>${bin8(v)}</code> decimalt?`,given:[],fields:[{label:'Decimalt',type:'int',val:v}],tip:TIP_BIN2,
+      explain:`<ul class="sol"><li>Ettorna står på bitvärdena ${parts.join(', ')||'inga'}.</li><li>${parts.join(' + ')||'0'} = <b>${v}</b></li></ul>`};
+  }
+  const o=[pick([10,172,192]),pick([16,168,rint(0,255)]),rint(0,255),rint(0,255)];
+  return {kind:'fields',cat:'Binärt',prompt:`Skriv IP-adressen <code>${o.join('.')}</code> binärt, en oktett i taget.`,given:[],
+    fields:o.map((v,i)=>({label:`Oktett ${i+1} (${v})`,type:'bin8',val:v})),tip:TIP_BIN,
+    explain:`<ul class="sol">${o.map(v=>`<li>${v} = <code>${bin8(v)}</code></li>`).join('')}</ul>`};
+}
+
+/* ===== Läsa routingtabell ===== */
+function genRouteRead(){
+  const A=pick([10,20,30]), nhS='172.16.2.2', nhG='192.168.'+A+'.2';
+  const remotePool=shuffle(['172.16.1.0/24','172.16.3.0/24','192.168.1.0/24','192.168.2.0/24','10.10.5.0/24']);
+  const nRoutes=rint(2,3), routes=remotePool.slice(0,nRoutes).map(n=>({net:n,nh:Math.random()<.65?nhS:nhG}));
+  const hasDef=Math.random()<.55, defNh=pick([nhS,nhG]);
+  const lines=['R1# show ip route','Codes: C - connected, L - local, S - static, * - candidate default',
+    hasDef?`Gateway of last resort is ${defNh} to network 0.0.0.0`:'Gateway of last resort is not set',''];
+  if(hasDef) lines.push(`S*    0.0.0.0/0 [1/0] via ${defNh}`);
+  lines.push('C     172.16.2.0/24 is directly connected, Serial0/0/0','L     172.16.2.1/32 is directly connected, Serial0/0/0',
+    `C     192.168.${A}.0/24 is directly connected, GigabitEthernet0/0/0`,`L     192.168.${A}.1/32 is directly connected, GigabitEthernet0/0/0`);
+  routes.forEach(r=>lines.push(`S     ${r.net} [1/0] via ${r.nh}`));
+  const exh=`<pre class="exh">${esc(lines.join('\n'))}</pre><div class="muted" style="font-size:.85rem">Förenklad utskrift.</div>`;
+  const mk=(q,right,wrongs,exp)=>({kind:'mcq',cat:'Routing',prompt:q+exh,opts:[{text:right,right:true},...wrongs.map(t=>({text:t,right:false}))],explain:exp,
+    tip:'<ol><li>Koden längst till vänster säger vad raden är: C = direktansluten, L = routerns egen adress, S = statisk route, S* = statisk default route.</li><li>Efter ordet via står nästa hopp (next-hop).</li></ol>'});
+  const uniq=(arr,n,not)=>shuffle([...new Set(arr)].filter(x=>!not.includes(x))).slice(0,n);
+  const r=pick(routes), types=['code','nh','count','conn','def','L'], t=pick(types);
+  if(t==='code') return mk(`Vilken kod har den statiska routen till <code>${r.net}</code>?`,'S',['S*','C','L'],'S = statisk route. S* är bara default routen 0.0.0.0/0.');
+  if(t==='nh') return mk(`Vilken next-hop används för <code>${r.net}</code>?`,r.nh,uniq([nhS,nhG,'172.16.2.1',`192.168.${A}.1`],3,[r.nh]),`Raden för ${r.net} slutar med via ${r.nh}.`);
+  if(t==='count'){ const c=routes.length; return mk('Hur många statiska routes (kod S) finns utöver eventuell default route?',String(c),uniq(['1','2','3','4','5'],3,[String(c)]),`Räkna raderna som börjar med S (inte S*): ${c} st.`); }
+  if(t==='conn') return mk('Vilket nätverk är direktanslutet till Serial0/0/0?','172.16.2.0/24',uniq(['192.168.'+A+'.0/24',...routes.map(x=>x.net)],3,[]),'Raden med C och Serial0/0/0 visar det direktanslutna nätet.');
+  if(t==='def') return mk('Finns det en default route på R1?',hasDef?'Ja, S* 0.0.0.0/0':'Nej, gateway of last resort är inte satt',[hasDef?'Nej, gateway of last resort är inte satt':'Ja, S* 0.0.0.0/0','Ja, kod C visar den','Det går inte att se'],'En default route syns som S* 0.0.0.0/0, och då står en adress efter Gateway of last resort.');
+  return mk('Vad betyder raderna med kod L och /32?','Routerns egen adress på interfacet',['Ett lånat nätverk','En default route','En statisk route till en host i ett annat nät'],'L = local, routerns egna interface-adress som /32.');
+}
+
+/* ===== Flerradiga konfigurationsscenarier ===== */
+function scen(prompt,lines,exp){ return {kind:'script',cat:'Scenario',prompt,expected:lines.map(l=>({accept:Array.isArray(l)?l:[l]})),explain:exp||'',
+  tip:'<ol><li>Skriv ett kommando per rad. Du behöver inte skriva prompten (R1(config)#) och kommandon får förkortas.</li><li>Ordningen spelar ingen roll i rättningen, men i verkligheten måste du vara i rätt läge (global configuration, interface eller pool).</li></ol>'}; }
+function genScenDhcp(){
+  const X=pick([10,20,30,50,100]), N=pick([5,9,10,20]), name=pick(['LAN-POOL-1','KONTOR','SALES','POOL-A','PC-NAT']), dns='192.168.'+pick([11,20,50])+'.5';
+  return scen(`Konfigurera R1 som DHCP-server för nätet <code>192.168.${X}.0 /24</code>. Adresserna .1 till .${N} ska inte delas ut. Poolen heter <b>${name}</b>, default gateway är 192.168.${X}.1 och DNS-server är ${dns}. Skriv alla kommandon, ett per rad.`,
+    [`ip dhcp excluded-address 192.168.${X}.1 192.168.${X}.${N}`,`ip dhcp pool ${name}`,`network 192.168.${X}.0 255.255.255.0`,`default-router 192.168.${X}.1`,`dns-server ${dns}`],
+    'Först exkluderar du adresser, sedan skapar du poolen och anger network, default-router och dns-server inne i poolen.');
+}
+function genScenRoutes(){
+  const nh=pick(['172.16.2.2','10.0.0.2']);
+  if(Math.random()<.4) return scen(`R1 ligger i ett stub-nätverk och når allt via nästa hopp <code>${nh}</code>. Skriv det enda kommando som behövs.`,[`ip route 0.0.0.0 0.0.0.0 ${nh}`],'I ett stub-nätverk räcker en default route.');
+  const nets=shuffle(['172.16.1.0','172.16.3.0','192.168.1.0','192.168.2.0','10.20.0.0']).slice(0,rint(2,3));
+  const mask=n=>n.startsWith('10.')?'255.255.0.0':'255.255.255.0';
+  return scen(`Skriv statiska routes på R1 (recursive, med next-hop <code>${nh}</code>) till nätverken ${nets.map(n=>`<code>${n} ${mask(n)}</code>`).join(', ')}.`,
+    nets.map(n=>`ip route ${n} ${mask(n)} ${nh}`),'Formatet är ip route <nätverk> <mask> <next-hop>.');
+}
+function genScenRelay(){
+  const Y=pick([11,20,50]);
+  return scen(`Klienterna sitter på R1:s interface g0/0/0, men DHCP-servern <code>192.168.${Y}.5</code> ligger i ett annat nät. Skriv kommandona som gör att klienternas DHCP-förfrågningar når servern (börja i global configuration).`,
+    [['interface g0/0/0','interface gigabitethernet 0/0/0'],`ip helper-address 192.168.${Y}.5`],'Relay konfigureras med ip helper-address på interfacet som tar emot klienternas broadcast.');
+}
+function genScenSecure(){
+  return scen('Säkra R1 (börja i global configuration): hostname <b>R1</b>, krypterat enable-lösenord <b>enpass</b>, konsol med lösenord <b>conpass</b> och login, kryptera alla lösenord, vty 0 till 15 med lösenord <b>vtypass</b>, login och endast Telnet, och spara konfigurationen.',
+    ['hostname R1','enable secret =enpass','line console 0','password =conpass','login','service password-encryption','line vty 0 15','password =vtypass','login','transport input telnet','copy running-config startup-config'],
+    'Konsol- och vty-linjerna konfigureras var för sig, med password och login.');
+}
+function genScenario(){ return pick([genScenDhcp,genScenRoutes,genScenRelay,genScenSecure,genScenDhcp,genScenRoutes])(); }
+
+
 /* ============ Provbyggare ============ */
 function sample(arr,n){ return shuffle(arr).slice(0,n); }
 function buildMixed(n){
   const nMC=Math.round(n*.45), nCmd=Math.round(n*.15), rest=n-nMC-nCmd;
   const q=[...sample(BANK,nMC),...sample(CMDS,nCmd)];
-  const gens=[()=>genSubnetFields('medel',false),()=>genSubnetFields('lätt',true),()=>genWhichSubnet('medel'),()=>genPrefix(),()=>genPrefix(),()=>genMaskForHosts(),()=>genAssignable(),()=>genTopology(),()=>genSubnetFields('svår',false),genHostsMethod,genTopoMethod];
+  const gens=[genRouteRead,genBinary,genScenario,()=>genSubnetFields('medel',false),()=>genSubnetFields('lätt',true),()=>genWhichSubnet('medel'),()=>genPrefix(),()=>genPrefix(),()=>genMaskForHosts(),()=>genAssignable(),()=>genTopology(),()=>genSubnetFields('svår',false),genHostsMethod,genTopoMethod];
   for(let i=0;i<rest;i++) q.push(gens[i%gens.length]());
   return shuffle(q);
 }
@@ -547,41 +728,90 @@ function buildSubnet(level,count,full,types){
   const gens={
     tabell:()=>genSubnetFields(level,full), vilket:()=>genWhichSubnet(level), prefix:genPrefix,
     hosts:genMaskForHosts, tilldelbar:genAssignable, topologi:genTopology,
-    hostsmetod:genHostsMethod, topometod:genTopoMethod, magisk:genMagic
+    hostsmetod:genHostsMethod, topometod:genTopoMethod, magisk:genMagic, binar:genBinary
   };
   const keys=types.length?types:Object.keys(gens);
   const q=[]; for(let i=0;i<count;i++) q.push(gens[keys[i%keys.length]]());
   return shuffle(q);
 }
 
+const STUDY={"L1": {"name": "Lektion 1: Cisco IOS", "pages": [{"n": 1, "t": "Cisco IOS", "b": "Internetwork Operating System", "i": false}, {"n": 2, "t": "Vad är Cisco IOS?", "b": "•   IOS = Internetwork Operating System, operativsystemet för Cisco-routrar och\n     switchar.\n •   Precis som datorer behöver nätverksenheter ett OS för att fungera.\n •   Både routrar och switchar använder samma IOS.\n •   Modern Cisco IOS operativsystem kallas för IOS-XE", "i": false}, {"n": 3, "t": "Router / Switch", "b": "•   Switch: Kopplar ihop enheter genom att skapa en krets mellan dem. Dirigera\n     trafik mellan enheterna som finns på samma nätverket.\n •   Router: Kopplar ihop olika nätverk och dirigerar trafik.", "i": false}, {"n": 4, "t": "Minnestyper i router/switch", "b": "• Flash-minne: Lagrar IOS,VLAN databas. Icke-flyktigt (innehållet finns kvar\n  vid omstart). Gör uppgradering möjlig.\n• RAM: IOS kopieras hit vid uppstart för att köras. Flyktig (förlorar data vid\n  strömbortfall). Lagrar routing table och ARP cache.\n• NVRAM: Lagrar startup-config. Icke-flyktigt.\n• ROM: Innehåller bootstrap,mini IOS,ROMmon och POST\n\n         Flash Minne", "i": true}, {"n": 5, "t": "Konfigurationsfiler", "b": "Startup-config\n\n   Running-config", "i": false}, {"n": 6, "t": "IOS- Konfigurationsfiler", "b": "• Startup-config: Används vid start, sparas i NVRAM.\n• Running-config: Används när enheten är igång, sparas i RAM. Alla\n  konfigurationsändringar kommer att tillämpas direkt på enheten\n• När enheten startar blir startup-config en del av running-config.", "i": true}, {"n": 8, "t": "IOS-Åtkomstmetoder", "b": "• Switchar och routrar är skärm- och tangentbordslösa. Därför utrustas dem med portar\n  som ger åtkomstmöjligheter.\n\n• En av dessa portar är konsolport eller bara konsol.\n\n• I en produktionsmiljö använder man fjärråtkomst via Telnet, Secure Shell (SSH) eller\n  HyperText Transfer Protocol Secure (HTTPS).\n\n• Fjärråtkomst kräver ett färdigt IP-konfigurerat interface.", "i": false}, {"n": 9, "t": "IOS-Terminalemulering", "b": "• Det finns flera emuleringsprogram som tillhandahåller Telnet, seriell och SSH\n  uppkopplingar. Vi använder programmet Putty.\n• Tjänster som Telnet and SSH behövs aktiveras manual av administratör eftersom\n  de är inte inaktiveras som standard.\n• En konsolkabel kopplad till en USB-adapter bör konfigureras som en seriell\n  uppkoppling\n  när de kopplas till routerns/ switchens konsolporten.\n\n  o   Bits per second: 9600\n  o   Data bits: 8\n  o   Parity: none\n  o   Stop bits: 1\n  o   Flow control: none", "i": false}, {"n": 10, "t": "▪ Om routerns eller switchens IP adress inte är konfigurerad, använder vi en", "b": "konsolkabel för att konfigurera den .\n\n• Det krävs att routern eller switchen som ska hanteras via Telnet eller SSH (fjärr) har\n  redan konfigurerats med en IP adress.", "i": false}, {"n": 11, "t": "IOS-Exekveringsläge", "b": "•   User EXEC mode – prompt: Router> (begränsad åtkomst).\n •   Privileged EXEC mode – prompt: Router# (mer behörighet).\n •   Global configuration mode – prompt: Router(config)# (ändra konfiguration).\n •   Andra specifika lägen: tex interface, subinterface,router och dhcp konfigurationsläge", "i": false}, {"n": 12, "t": "IOS- kommandosyntax", "b": "• Kommandon exekveras i enlighet med syntaxen.\n• Router#show running-config\n• Där show är kommandot och running-config är nyckelordet.\n• Ett IOS kommando kan kräva ett eller flera argument.\n• Router>ping 192.168.10.5, där ping är kommandot och argumentet är 192.168.10.5\n\n                                                         Keyword\n\n                                                         Argument", "i": true}, {"n": 13, "t": "IOS-Hjälpsystem", "b": "•   Context-sensitive help (Kontextberoende hjälp) … ?\n•   Command syntax Check (Kommando syntax kontroll) … ^\n•   Hot Keys and Shorcuts (Tangentkombinationer och genvägar).", "i": false}, {"n": 14, "t": "IOS-Tangentbordskombinationer", "b": "• Tab komplettera kommandot.\n\n• Ctrl + Z, Ctrl + C lämnar konfigurationsläget och återgår till exekveringsläget (privilegeläget).\n\n• Ctrl-Shift-6 avbryter en IOS process såsom ping eller traceroute.\n\nOBS! Cisco IOS tillåter förkortningar exempelvis: int fa0/0 istället för interface FastEthernet 0/0", "i": false}, {"n": 15, "t": "IOS-Show kommando", "b": "• För att verifiera konfigurationer använd kommandot show.\n • Det finns flera varianter som visar olika information, se på bilden nedan:", "i": false}, {"n": 16, "t": "Port Namn", "b": "", "i": false}]}, "L2": {"name": "Lektion 2: IPv4-subnätting", "pages": [{"n": 1, "t": "IPv4 Subnäting", "b": "", "i": false}, {"n": 2, "t": "Viktiga Tabeller", "b": "", "i": false}, {"n": 3, "t": "Subnet mask med slash notation format", "b": "", "i": false}, {"n": 4, "t": "Magic Lista", "b": "", "i": false}, {"n": 5, "t": "Upphöjd 1 (Exponent)", "b": "", "i": false}, {"n": 6, "t": "Upphöjd 2 (Exponent)", "b": "", "i": false}, {"n": 7, "t": "Nätverk Class A B C", "b": "", "i": false}, {"n": 8, "t": "Nätverk klasser A B C", "b": "•   Class A: 1.0.0.0 - 126.255.255.255\n  •   Class B: 128.0.0.0 - 191.255.255.255\n  •   Class C: 192.0.0.0 - 223.255.255.255\n  •   Class D: 224.0.0.0 - 239.255.255.255 (Använd endast vid multicast )\n\n      OBS: Loopback IP address 127.0.0.1 - 127.255.255.254", "i": true}, {"n": 9, "t": "Subnet Mask", "b": "", "i": false}, {"n": 10, "t": "Subnet mask", "b": "•   Subnet mask används för att visa nätverk del och host del.\n •   Finns på två format:\n      ○   Dotted decimal format, ex 255.255.255.0, 255.255.255.224\n      ○   CIDR(Classless Inter Domain Routing), slash notation format, ex /24, /27\n\n •   Standard subnet mask i class A: 255.0.0.0\n •   Standard subnet mask i class B: 255.255.0.0\n •   Standard subnet mask i class C: 255.255.255.0", "i": false}, {"n": 11, "t": "Slash notation till dotted decimal Ex 1", "b": "Subnet mask: /27\n\n   Vad är motsvara dotted decimal format?\n\n        8              16             24             32\n\n   Vart ligger 27 någonstans?\n\n        8              16             24        27   32\n\n   Vilket magic nummer som är nära till 27 men inte mer än 27? 24\n\n   Vad är standard subnet mask för class C? 255.255.255.X\n\n    27 - 24 = 3\n\n   Enligt magic lista 3 är kopplat med 224, dvs att subnet mask är 255.255.255.224", "i": true}, {"n": 12, "t": "Slash notation till dotted decimal Ex 2", "b": "Subnet mask: /18\n\n   Vad är mottsavara dotted decimal format?\n\n        8              16             24             32\n\n   Vart ligger 18 någonstans?\n\n        8              16        18   24             32\n\n   Vilket magic nummer som är nära till 18 men inte mer än 18? 16\n\n   Vad är standard subnet mask för class B? 255.255.X.0\n\n   18 - 16 = 2\n\n   Enligt magic lista 2 är kopplat med 192, dvs att subnet mask är 255.255.192.0", "i": false}, {"n": 13, "t": "Dotted decimal till slash notation Ex 3", "b": "Subnet mask: 255.255.240.0\n\n   Vad är motsvara slash notation format?\n\n    1.   Räkna ut hur många ettor stycken finns på subnet mask\n    2.   Varje 255 med 8 stycken.\n    3.   Hur många ettor finns på 240?\n    4.   Enligt magic lista 240 är kopplat med 4\n\n         8 + 8 + 4 = 20\n\n   Subnet mask med slash notation format är /20", "i": true}, {"n": 14, "t": "Dotted decimal till slash notation Ex 4", "b": "Subnet mask: 255.248.0.0\n\n   Vad är motsvara slash notation format?\n\n    1.   Räkna ut hur många ettor styken finns på subnet mask\n    2.   Varje 255 med 8 stycken.\n    3.   Hur många ettor finns på 248?\n    4.   Enligt magic lista 248 är kopplat med 5\n\n         8 + 5 = 13\n\n   Subnet mask med slash notation format är /13", "i": false}, {"n": 15, "t": "Nätverksadressen", "b": "", "i": false}, {"n": 16, "t": "Nätverksadress (Network Address)", "b": "Hur räknar man ut nätverksadressen?\n                                                 4. Omvandla resultat tillbaka till decimal:\n\n  1.   Vi har:                                   11000000.10101000.00000001.00000000\n        ○    IP-adress (t.ex. 192.168.1.10)      192.168.1.0 (nätverksadress)\n        ○    Subnet mask (t.ex. 255.255.255.0)\n\n  2. Omvandla decimal till binär:\n  IP:   11000000.10101000.00000001.00001010\n  Mask: 11111111.11111111.11111111.00000000\n\n                                                                Regel AND logic:\n  3.  Använd AND-logik (bit för bit):\n  11000000.10101000.00000001.00001010                             •    1 AND 1 = 1\n  11111111.11111111.11111111.00000000                             •    1 AND 0 = 0\n  —------------------------------------                           •    0 AND 1 = 0\n  11000000.10101000.00000001.00000000                             •    0 AND 0 = 0", "i": false}, {"n": 17, "t": "Nätverksadress Exempel", "b": "Vad är nätverksaddressen?\n                                                 4. Omvandla resultat tillbaka till decimal:\n\n  1.   Vi har:                                   10101100.00010110.00100000.00000000 =\n        ○    IP-adress (172.22.32.12)            172.22.32.0 (nätverksadress)\n        ○    Subnet mask (t.ex. 255.255.224.0)\n\n  2. Omvandla decimal till binär:\n  IP:   10101100.00010110.00100000.00001100\n  Mask: 11111111.11111111.11100000.00000000\n\n  3.  Använd AND-logik (bit för bit):\n  10101100.00010110.00100000.00001100\n  11111111.11111111.11100000.00000000\n  —------------------------------------\n  10101100.00010110.00100000.00000000", "i": false}, {"n": 18, "t": "Subnet Bitar", "b": "Hur räknar man ut antal av subnet bitar?\n\n  1.   Gämföra Original subnet mask med non-standard subnet mask:\n        ○   Original Subnet mask (255.255.0.0)\n        ○   Non-standard Subnet mask (255.255.224.0)\n\n  2. Omvandla decimal till binär:\n  Original:          11111111.11111111.00000000.00000000\n  Non-Standard Mask: 11111111.11111111.11100000.00000000\n\n  3.  Hur många nollor som finns i original subnet mask?\n  11111111.11111111.00000000.00000000             (16 stycken)\n      Hur många nollor som finns i non-standard subnet mask?\n  11111111.11111111.11100000.00000000             (13 Stycken)\n      Vad är skillnad? eller hur många bitar som vi har fått lånat från host bitar (nollor)?\n      16 - 13 = 3 , dvs Subnet bitar = 3 bitar", "i": false}, {"n": 19, "t": "Subnet Bitar Exempel", "b": "Vad är för subnet bitar?\n\n  1.   Gämföra Original subnet mask med non-standard subnet mask :\n        ○   Original Subnet mask (255.255.255.0)\n        ○   Non-standard Subnet mask (255.255.255.252)\n\n  2. Omvandla decimal till binär:\n  Original:          11111111.11111111.11111111.00000000\n  Non-Standard Mask: 11111111.11111111.11111111.11111100\n\n  3.  Hur många nollor som finns i original subnet mask?\n  11111111.11111111.11111111.00000000             (8 stycken)\n      Hur många nollor som finns i non-standard subnet mask?\n  11111111.11111111.11111111.11111100             (2 Stycken)\n      Vad är skillnad? eller hur många bitar som vi har fått lånat från host bitar (nollor)?\n      8 - 2 = 6 , dvs Subnet bitar = 6 bitar", "i": false}, {"n": 20, "t": "Antal av delnät / hosts", "b": "Hur räknar man ut antal av delnät?\n\n                        subnet bitar\n     Antal delnät = 2\n\n     Subnet bitar = hur många bitar som vi har fått lånat från host bitar (nollor)?\n\n Hur räknar man ut antal av hosts i ett viss delnät?\n\n                            host bitar\n       Antal av hosts = 2                - 2\n\n    Host bitar = Hur många nollor stycken som finns i subnet mask\n\n    Nätverks bitar = Hur många ettor stycken som finns i subnet mask\n\n           32 = nätverks bitar + host bitar", "i": true}, {"n": 21, "t": "Nätverks bitar / Subnet bitar / Host bitar Ex", "b": "Original Subnet mask = 255.255.255.0\n  Non-standrad subnet mask = 255.255.255.248\n\n  11111111.11111111.11111111.00000000 —> original subnet mask\n  11111111.11111111.11111111.11111000 —> non-standrad subnet mask\n                         subnet bitar\n                                                       host bitar\n\n                                                nätverks bitar\n\n   subnet bitar = 5 bitar\n   host bitar = 3 bitar\n   nätverks bitar = 29 bitar , dvs /29 subnet mask\n   32 = nätverks bitar + host bitar\n   32 = 29 + 3", "i": false}, {"n": 22, "t": "Antal av delnät / hosts (Exempel 1)", "b": "Hur räknar man ut antal av delnät och hosts?\n\n Original Subnet mask: 255.255.255.0\n Non-standard subnet mask = 255.255.255.252\n Hur många nollor som finns i original subnet mask?\n 11111111.11111111.11111111.00000000              (8 stycken)\n Hur många nollor som finns i non-standard subnet mask?\n 11111111.11111111.11111111.11111100              (2 Stycken)\n Vad är skillnad? eller hur många bitar som vi har fått lånat från host bitar (nollor)?\n     8 - 2 = 6 , dvs Subnet bitar = 6 bitar\n Antal av delnät = 2subnet bitar\n Antal av delnät = 26 = 64 delnät\n Hur många nollor som finns i non-standard subnet mask?\n 2 stycken\n                      host bitar\n Antal av hosts = 2                -2\n                      2\n Antal av hosts = 2 - 2 = 2 hosts på varje delnät (subnet)", "i": false}, {"n": 23, "t": "Antal av delnät / hosts (Exempel 2)", "b": "Hur räknar man ut antal av delnät och hosts?\n\n Original Subnet mask: 255.255.0.0\n Non-standard subnet mask = 255.255.254.0\n Hur många nollor som finns i original subnet mask?\n 11111111.11111111.00000000.00000000             (16 stycken)\n     Hur många nollor som finns i non-standard subnet mask?\n 11111111.11111111.11111110.00000000             (9 Stycken)\n     Vad är skillnad? eller hur många bitar som vi har fått lånat från host bitar (nollor)?\n     16 - 9 = 7 , dvs Subnet bitar = 7 bitar\n Antal av delnät = 2subnet bitar\n Antal av delnät = 27 = 128 delnät\n Hur många nollor som finns i non-standard subnet mask?\n 9 stycken\n                      host bitar\n Antal av hosts = 2                -2\n                      9\n Antal av hosts = 2 - 2 = 510 hosts på varje delnät (subnet)", "i": false}, {"n": 24, "t": "Antal av delnät / hosts (Exempel 3)", "b": "Hur räknar man ut antal av delnät och hosts?\n\n Original Subnet mask: 255.0.0.0\n Non-standard subnet mask = 255.248.0.0\n Hur många nollor som finns i original subnet mask?\n 11111111.00000000.00000000.00000000             (24 stycken)\n     Hur många nollor som finns i non-standard subnet mask?\n 11111111.11111000.00000000.00000000             (19 Stycken)\n     Vad är skillnad? eller hur många bitar som vi har fått lånat från host bitar (nollor)?\n     24 - 19 = 5 , dvs Subnet bitar = 5 bitar\n Antal av delnät = 2subnet bitar\n Antal av delnät = 25 = 32 delnät\n Hur många nollor som finns i non-standard subnet mask?\n 19 stycken\n                      host bitar\n Antal av hosts = 2                -2\n                      19\n Antal av hosts = 2        - 2 = 524286 hosts på varje delnät (subnet)", "i": false}, {"n": 25, "t": "Class C Exempel", "b": "", "i": false}, {"n": 26, "t": "Identifiera första/sista/broadcast IP adress Exempel 1", "b": "Hur räknar man ut den första,sista och broadcast IP adresser i visst delnät ?\n\n IP: 192.168.200.139\n Original Subnet mask: 255.255.255.0\n Non-standard subnet mask = 255.255.255.224\n  1. Räkna Nätverks adress via AND logik mellan IP adress och non-standard subnet mask:\n 11000000.10101000.10001000.10001011\n 11111111.11111111.11111111.11100000\n —------------------------------------\n 11000000.10101000.10001000.10000000\n  2. Omvandla resultat tillbaka till decimal:\n 11000000.10101000.10001000.10000000 (192.168.200.128 är nätverksadreesen)\n  3. Räkna subnet interval:\n Vad är den minst significant ettan plats i non-standard subnet mask?\n 11111111.11111111.11111111.11100000\n 11100000                128 64 32 16 8             4   2    1\n Interval = den första ettan plats från höger sida = 32", "i": false}, {"n": 27, "t": "Identifiera första/sista/broadcast IP adress Ex1", "b": "OBS: För att bygga upp\n4. Bygga upp subnet (delnät)                                            delnät,följer vi subnet mask\nNetwork address: 192.168.200.128                                        regel:\nSubnet mask : 255.255.255.224                                            1. Om octet är 255, vi får\n192.168.200.128 (delnät)        192.168.200.160 (delnät)                      inte byta nätverks\n—------------------------------ —-----------------------------                adress värdet.\n192.168.200.129 (Första host)                                            2. Om octet är 0, vi ange 0.\n192.168.200.130 (Andra host)                                             3. Om ctet är inte 255 eller\n                                                                              0,använd intervall.\n\n192.168.200.158 (Sista host, dvs innan broadcast med ett)\n192.168.200.159 (broadcast, dvs innan vi kommer främ till nästa delnät med en styken)\n\nI delnät (nätverk) 192.168.200.128/27 finns:\nFörsta IP adress = 192.168.200.129\nSista IP adress = 192.168.200.158\nBroadcast IP adress = 192.168.200.159", "i": false}, {"n": 28, "t": "Class B Exempel", "b": "", "i": false}, {"n": 29, "t": "Identifiera första/sista/broadcast IP adress Exempel 2", "b": "Hur räknar man ut den första,sista och broadcast IP adresser i visst delnät ?\n\n IP: 128.107.0.55\n Original Subnet mask: 255.255.0.0\n Non-standard subnet mask = 255.255.255.0\n  1. Räkna Nätverks adress via AND logik mellan IP adress och non-standard subnet mask:\n 10000000.01101011.00000000.00110111\n 11111111.11111111.11111111.00000000\n —------------------------------------\n 10000000.01101011.00000000.00000000\n  2. Omvandla resultat tillbaka till decimal:\n 10000000.01101011.00000000.00000000 (128.107.0.0 är nätverksadreesen)\n  3. Räkna subnet interval:\n Vad är den minst significant ettan plats i non-standard subnet mask?\n 11111111.11111111.11111111.00000000\n 11111111                128 64 32 16 8             4   2    1\n Interval = den första ettan plats från höger sida = 1", "i": false}, {"n": 30, "t": "Identifiera första/sista/broadcast IP adress Exempel 2", "b": "4. Bygga upp subnet (delnät)\nNetwork address: 128.107.0.0\nSubnet mask : 255.255.255.0\n128.107.0.0 (delnät)              128.107.1.0 (delnät)\n—------------------------------    —-----------------------------            Komma ihåg att varje\n128.107.0.1 (Första host)                                                    octet är 8 bitar, dvs att\n128.107.0.2 (Andra host)                                                     minimum värdet är 0\n                                                                             och maximum är 255\n\n128.107.0.254 (Sista host, dvs innan broadcast med ett)\n128.107.0.255 (broadcast, dvs innan vi kommer främ till nästa delnät med en styken)\n\nI delnät (nätverk) 128.107.0.0/24 finns:\nFörsta IP adress = 128.107.0.1\nSista IP adress = 128.107.0.254\nBroadcast IP adress = 128.107.0.255", "i": false}, {"n": 31, "t": "Class A Exempel", "b": "", "i": false}, {"n": 32, "t": "Identifiera första/sista/broadcast IP adress Exempel 3", "b": "Hur räknar man ut den första,sista och broadcast IP adresser i visst delnät ?\n\n IP: 10.1.1.10\n Original Subnet mask: 255.0.0.0\n Non-standard subnet mask = 255.248.0.0\n  1. Räkna Nätverks adress via AND logik mellan IP adress och non-standard subnet mask:\n 00001010.00000001.00000001.00001010\n 11111111.11000000.11111000.00000000\n —------------------------------------\n 00001010.00000000.00000000.00000000\n  2. Omvandla resultat tillbaka till decimal:\n 00001010.00000000.00000000.00000000 (10.0.0.0 är nätverksadreesen)\n  3. Räkna subnet interval:\n Vad är den minst significant ettan plats i non-standard subnet mask?\n 11111111.11111000.00000000.00000000\n 11111000                128 64 32 16 8             4   2    1\n Interval = den första ettan plats från höger sida = 8", "i": false}, {"n": 33, "t": "Identifiera första/sista/broadcast IP adress Exempel 3", "b": "4. Bygga upp subnet (delnät)\nNetwork address: 10.0.0.0\nSubnet mask : 255.248.0.0\n10.0.0.0 (delnät)                 10.8.0.0 (delnät)\n—------------------------------   —-----------------------------              Komma ihåg att varje\n10.0.0.1 (Första host)                                                        octet är 8 bitar, dvs att\n10.0.0.2 (Andra host)                                                         minimum värdet är 0\n                                                                              och maximum är 255\n\n10.7.255.254 (Sista host, dvs innan broadcast med ett)\n10.7.255.255 (broadcast, dvs innan vi kommer främ till nästa delnät med en styken)\n\nI delnät (nätverk) 10.0.0.0/13 finns:\nFörsta IP adress = 10.0.0.1\nSista IP adress = 10.7.255.254\nBroadcast IP adress = 10.7.255.255", "i": false}, {"n": 34, "t": "Class A Binär Exempel", "b": "", "i": false}, {"n": 35, "t": "Identifiera första/sista/broadcast IP adress Exempel 4", "b": "Hur räknar man ut den första,sista och broadcast IP adresser i visst delnät ?\n\n  IP: 10.49.81.12                                                       Observera att om subnet bitar är\n  Original Subnet mask: 255.0.0.0                                       mer än 8 stycken, räkna den\n  Non-standard subnet mask = 255.255.248.0                              första,sista och broadcast adress\n  Hur många nollor som finns i original subnet mask?                    på binär sätt.\n  11111111.00000000.00000000.00000000              (24 stycken)\n       Hur många nollor som finns i non-standard subnet mask?\n  11111111.11111111.11111000.00000000              (11 Stycken)\n       Vad är skillnad? eller hur många bitar som vi har fått lånat från host bitar (nollor)?\n        24 - 11 = 13 , dvs Subnet bitar = 13 bitar\n\n   1.  Räkna Nätverks adress via AND logik mellan IP adress och non-standard subnet\n       mask:\n  00001010.00110001.01010001.00001100\n  11111111.11111111.11111000.00000000\n  —----------------------------------\n  00001010.00110001.01010000.00000000 —---> (10.49.80.0 är nätverksadreesen)", "i": false}, {"n": 36, "t": "Identifiera första/sista/broadcast IP adress Exempel 4", "b": "2. Omvandla nätverk adressen och subnät mask till binär:\n  00001010.00110001.01010 000.00000000\n  11111111.11111111.11111 000.00000000\n\n  3. För att identifiera hosts adresser, behöver vi räkna ut nollor del på nätverk adressen\n  00001010.00110001.01010 000.00000000 —--> 10.49.80.0 (nätverk adressen)\n  00001010.00110001.01010 000.00000001 —--> 10.49.80.1 (Första host)\n  00001010.00110001.01010 000.00000010 —--> 10.49.80.2 (Andra host)\n\n  00001010.00110001.01010 111.11111110 —--> 10.49.87.254            (Sista host)\n  00001010.00110001.01010 111.11111111 —--> 10.49.87.255            (Broadcast adressen)\n\n  Antal hosts = 2host bitar - 2\n  Antal hosts = 211 - 2 = 2046 hosts på varje subnet", "i": false}, {"n": 37, "t": "Identifiera första/sista delnät Exempel 4", "b": "Nätverk adressen: 10.49.80.0\n  2. Omvandla nätverks adressen och subnät mask till binär:\n  00001010.00110001.01010 000.00000000\n  11111111.11111111.11111 000.00000000\n\n  3. För att identifiera delnät, behöver vi räkna ut ettor del på nätverk adressen\n  00001010.00110001.01010 000.00000000 —--> 10.49.80.0 (nätverk adressen)\n  00001010.00110001.01011 000.00000000 —--> 10.49.88.0 (Nästa delnät)\n  00001010.00110001.01100 000.00000000 —--> 10.49.96.0 (Nästa delnät)\n\n  00001010.11111111.11110 000.00000000 —--> 10.255.240.0 (Innan sista delnät)\n  00001010.11111111.11111 000.00000000 —--> 10.255.248.0 (Sista delnät)\n\n  Antal delnät = 2subnet bitar\n  Antal delnät = 213 = 8192 delnät\n  00001010.00000000.00000 000.00000000 —--> 10.0.0.0          (Första delnät)\n  00001010.00000000.00001 000.00000000 —--> 10.0.8.0          (Andra delnät)", "i": false}]}, "L3": {"name": "Lektion 3: DHCPv4", "pages": [{"n": 1, "t": "Cisco IOS DHCPv4 Server", "b": "", "i": false}, {"n": 2, "t": "Steg för att få ett (IPv4 lease)", "b": "DORA\n När klienten startar (eller på\n annat sätt vill ansluta sig till ett\n nätverk) börjar den en process\n i fyra steg för att få ett IPv4\n adress:\n1. DHCP Discover\n     (DHCPDISCOVER)\n\n2. DHCP Offer (DHCPOFFER)\n\n3. DHCP Request\n   (DHCPREQUEST)\n\n4. DHCP Acknowledgment\n   (DHCPACK)", "i": true}, {"n": 3, "t": "Cisco IOS DHCPv4 Server", "b": "•   En Cisco-router som kör Cisco IOS operativsystem kan konfigureras för att fungera\n       som en DHCPv4-server. Cisco IOS DHCPv4 server tilldelar och hanterar IPv4\n       adresser från specificerade adress pool i routern till DHCPv4 klienter.", "i": false}, {"n": 4, "t": "Cisco IOS DHCPv4 Konfiguration Steg", "b": "•   Steg 1 – Exkludera adresser: Man måste tala om för servern vilka IP-adresser den\n       inte ska dela ut (t.ex. om det finns servrar, skrivare eller router).\n\n            ip dhcp excluded-address <start> <slut>\n\n   •   Steg 2 – Skapa en pool: skapa en \"pool\" med ett namn där alla inställningar\n       samlas.\n\n            ip dhcp pool <pool_namn>", "i": false}, {"n": 5, "t": "Cisco IOS DHCPv4 Konfiguration Steg", "b": "•   Steg 3 – Konfigurera poolen: Här anger vilket nätverk som ska användas och\n      vilken \"default gateway\" klienterna ska få.\n\n          network <nätverk> <subnät> (t.ex. network 192.168.10.0 255.255.255.0)\n\n          default-router <adress> (t.ex. default-router 192.168.10.1)\n        Task                           IOS Command\n\n        Definiera nätverksadress och\n                                       network network-number [mask | / prefix-length]\n        mask.\n\n        Definiera default gateway.     default-router address [ address2….address8]\n\n        Definiera DNS server.          dns-server address [ address2…address8]\n        Definiera domän namn.          domain-name domain\n        Definiera DHCP lease tiden.    lease {days [hours [ minutes]] | infinite}         stödjer\n                                                                                          inte i\n        Definiera the NetBIOS WINS                                                        Packet\n                                       netbios-name-server address [ address2…address8]   tracer.\n        server.", "i": false}, {"n": 6, "t": "Konfiguration Exempel", "b": "", "i": false}, {"n": 7, "t": "DHCPv4 Verifiering", "b": "Använd kommandona i tabellen för att verifiera att Cisco IOS DHCPv4 servern fungerar.\n\n Command                              Description\n\n show running-config | section dhcp   Visar DHCPv4 kommandon som konfigurerats på routern.\n\n                                      Visar en lista över alla IPv4 adresser till MAC adresser som\n show ip dhcp binding\n                                      tillhandahålls av DHCPv4 tjänsten.\n                                      Visar räkning information om antalet DHCPv4 meddelanden som\n show ip dhcp server statistics\n                                      har skickats och tagits emot", "i": false}, {"n": 8, "t": "DHCPv4 Verifiering", "b": "show running-config | section dhcp kommandot visar DHCPv4 kommandona som\n  konfigurerats på R1. Den | section visar endast de kommandon som är associerade med\n  DHCPv4-konfiguration.", "i": false}, {"n": 9, "t": "DHCPv4 Verifiering", "b": "show ip dhcp binding kommandot visar en lista över alla IPv4 adresser till\n  MAC-adresser (binding) som har tillhandahållits av DHCPv4-tjänsten.\n\n                            R1# show ip dhcp binding", "i": true}, {"n": 10, "t": "DHCPv4 Verifiering", "b": "show ip dhcp server statistics\n\nkommandot används för att verifiera att\nmeddelanden tas emot eller skickas av\nroutern.", "i": false}, {"n": 11, "t": "DHCPv4 Verifiering (klient)", "b": "Kommandot ipconfig /all visar IPv4\nuppgifter som klient har fått av DHCP\nserver såsom IPv4 adress, default\ngateway, DNS server användas,\ndomännamn och lease tiden.\n\nOBS: Saknas APIPA adress bevisar att\nDHCP klient har fått IPv4 adress av\nDHCP servern.", "i": false}, {"n": 12, "t": "DHCPv4 Relay Agent", "b": "", "i": false}, {"n": 13, "t": "DHCPv4 Relay Behövs", "b": "•   Broadcast meddelanden (som DHCP Discover) skickas bara inom det egna nätverket\n      (subnätet). De kan inte passera en router.\n  •   Om DHCP servern finns i ett annat nätverk, måste routern konfigureras för att \"skicka\n      vidare\" förfrågningarna. Detta kallas DHCP Relay.\n\n                             Broadcast", "i": true}, {"n": 14, "t": "DHCPv4 Relay Konfiguration", "b": "•   För att göra en router till en \"relay agent\" (vidarebefordrare), konfigurerar\n        man gränssnittet som tar emot klienternas broadcast med kommandot:\n\n             ip helper-address <DHCP-serverns IP>\n\n    •   Routern tar då emot broadcasten och skickar den vidare som en unicast\n        (dvs direkt till DHCP-serverns IP).", "i": true}, {"n": 15, "t": "DHCPv4 Relay Agent -Verifiering", "b": "R1#show ip interface g0/0/0", "i": false}, {"n": 16, "t": "DHCPv4 Klient", "b": "", "i": false}, {"n": 17, "t": "Cisco Router som a DHCPv4 klient", "b": "•   På små kontor eller hemma (SOHO) kan routern själv behöva agera klient för\n         att få sin IP-adress från internetleverantören (ISP).\n     •   Man konfigurerar då routerns WAN-interface (Internet-port) med kommandot:\n\n                              SOHO(config-if)# ip address dhcp", "i": false}, {"n": 18, "t": "Verifiering Dynamisk IP adress", "b": "", "i": false}, {"n": 19, "t": "Verifiering Default route dynamisk", "b": "R1 har fått ett default route dessutom IP adress av ISP dynamisk\n\n                           R1#show ip route", "i": false}, {"n": 20, "t": "Hemmarouter som en DHCPv4 klient", "b": "•   I vanliga hemmaroutrar (som den från Telia, Telenor, etc.) är detta redan förinställt.\n   •   I administration meny för routern finns det en inställning som heter \"Automatisk\n       konfiguration - DHCP\" eller \"Dynamic IP\". Det betyder att routern fungerar som en\n       DHCP-klient mot internetleverantören.", "i": false}]}, "L4": {"name": "Lektion 4: Statisk routing", "pages": [{"n": 1, "t": "Statisk Routing", "b": "", "i": false}, {"n": 2, "t": "Vad är routing?", "b": "När en klient vill skicka paket till en destination utanför det egna\n     nätverket:\n\n     1. Paketet skickas till routern\n     2. Router identifierar destination IP adress\n     3. Routern söker i sin routingtabell efter en matchande väg\n\n     Två scenarier:\n\n      •   Lokal destination → Routern vidarebefordrar automatiskt (finns\n          redan i routingtabellen)\n      •   Remote destination → Routing måste konfigureras manuellt av\n          administratören\n\n     Routing är metoden för att lägga till fjärrnätverk i routingtabellen via\n     statisk routing eller dynamisk routing (RIP,EIGRP,OSPF).", "i": false}, {"n": 3, "t": "Fördelar / Nackdelar", "b": "Statiska route passar bäst för:\n  ❏ små och enkla nätverkstopologier\n  ❏ i nätverk som har för lite ändringar\n  ❏ för stub-nätverk.\n  ❏ säkerhet är mer behövs\n  ❏ använder inte bandbredd onödig\n\n  Dynamiska route passar bäst för:\n  ❏ komplexa och stora nätverkresurskrävande.\n  ❏ mindre säkra än statiska\n  ❏ använder bandbredd onödig.", "i": true}, {"n": 4, "t": "Vad är ett Stub Nätverket?", "b": "•   Stub nätverk är ett nätverk som:\n\n ❏    kopplas till outside nätverks via ett länken.\n\n ❏    alla destinationer finns på samma inriktning,dvs nås av samma\n      next-hop eller samma exit interface.\n ❏    har inga medveten om andra nätverks som finns på topology.\n\n ❏    använd bara default route som ersätter alla statiska routes i\n      routingtabell.\n\n ❏    passar bra ett litet och medium branch kontoret.", "i": false}, {"n": 5, "t": "Statisk route", "b": "• Det finns två huvudtyper av statiska route:\n\n      ❏ Standard Statisk Route.\n\n            ip route network mask { next-hop-ip | exit-intf }\n\n      ❏ Default Route.\n\n           ip route 0.0.0.0 0.0.0.0 { next-hop-ip | exit-intf }", "i": false}, {"n": 6, "t": "Statisk route i routingtabell", "b": "Standard statisk route markeras med bokstaven S", "i": false}, {"n": 7, "t": "Statisk Route Konﬁguration", "b": "", "i": false}, {"n": 8, "t": "Metoder För Statisk Route Konfiguration", "b": "Två metoder för att konfigurera ett standard statiska route:\n\n      1. Recursive Route (Rekommenderas):\n           ❏ Används next hop IP adress\n\n      2. Directly Connected Routes (Fungerar endast på ett viss fall)\n           ❏ Används exit interface.", "i": false}, {"n": 9, "t": "Statisk Route Konfiguration - Recursive Route", "b": "• Konfigurera statisk på R1 route mot alla remote nätverks\n\n                                                               Next hop IP adress\n\n             R1(config)# ip route 172.16.1.0 255.255.255.0 172.16.2.2\n             R1(config)# ip route 192.168.1.0 255.255.255.0 172.16.2.2\n             R1(config)# ip route 192.168.2.0 255.255.255.0 172.16.2.2", "i": true}, {"n": 10, "t": "Verifiering - Recursive Route", "b": "R1#show ip route\n\n                   R1#show run | sec ip route", "i": true}, {"n": 11, "t": "Statisk Route Konfiguration - Directly Connected Route", "b": "• Konfigurera statisk på R1 route mot alla remote nätverks\n\nAnvändas endast när\nnätverks anslutning är\npoint-to-point, dvs två\nroutrar kopplas med\nvarandra med serial\ninterface.                                                                Exit interface\n\n                  R1(config)# ip route 172.16.1.0 255.255.255.0 s0/0/0\n                  R1(config)# ip route 192.168.1.0 255.255.255.0 s0/0/0\n                  R1(config)# ip route 192.168.2.0 255.255.255.0 s0/0/0", "i": false}, {"n": 12, "t": "Verifiering - Directly Connected Route", "b": "R1#show ip route\n\n                   R1#show run | sec ip route", "i": false}, {"n": 13, "t": "Default Route", "b": "", "i": false}, {"n": 14, "t": "Default Route", "b": "Används för att dirigera trafik till okända destinationer (t.ex. Internet).\n\n   Var används default route?\n\n    •   Edge router (direkt mot ISP)\n    •   Router som har klinter kopplas till internet\n    •   Routrar i stub-nätverk\n    •   Branch-kontor som når allt via samma väg\n  Default route mot R3\n                                      Edge Router\n\n                                                                                                HQ\n                                                                                           ot\n                                                                                          m\n                                                                                     te\n                                                                                 rou\n                                                                               t\n                                                                           aul\n                                                                       Def\n                       Default route mot ISP\n\nDefault route mot R3", "i": false}, {"n": 15, "t": "Default route - Next Hop", "b": "Next hop IP adress\n\n                 R1(config)#ip route 0.0.0.0 0.0.0.0 172.16.2.2", "i": false}, {"n": 16, "t": "Default route - Exit Interface", "b": "Exit interface\n\n                    R1(config)#ip route 0.0.0.0 0.0.0.0 s0/0/0\n  •   Om exit interface är ethernet, då CPU överbelastas och rekommenderas\n      inte en sådan route.\n\n           OBS:Användas endast när routers exit interface är serial.", "i": false}, {"n": 17, "t": "Verifiering - Default Route (Next Hop)", "b": "Gateway of last resort    R1#show ip route\n\n          S* symbol som routing source i routingtabell", "i": false}, {"n": 18, "t": "Verifiering - Default Route (Exit Interface)", "b": "Gateway of last resort    R1#show ip route\n\n           S* symbol som routing source i routingtabell", "i": false}, {"n": 19, "t": "Default Route i stub nätverk.", "b": "R1#show ip route\n\n                     Kan ersätta alla andra\n                      statiska routes om\n                      routern ligger i ett\n                         stub-nätverk!", "i": false}]}, "Lab": {"name": "Labb 1 och 2 (viktiga)", "pages": [{"n": 0, "t": "Labb 1: Bygg ett datacenter (Packet Tracer)", "b": "Bygg ett datacenter\n\nDen här guiden kommer att skapa ett litet datacenter som består av ett rack med en switch och två routrar. Vi behöver ansluta två datorer till switchen, en stationär dator och den andra en bärbar dator.\n\n1.  Öppna packet tracer program..\n\n2.  Navigera till den fysiska topologins arbetsyta.\n\n  []\n\n3.  Klicka på Home City kartan .\n\n  []\n\n4.  Klicka på Corporate Office .\n\n  []\n\n5.  Klicka på Main Wiring Closet för att komma in i datarummet.\n\n  []\n\n6.  Klicka på knappen create new rack i verktygsfältet.\n\n  []\n\n7.  Klicka på knappen Create a new table i verktygsfältet för att lägga till en tabell.\n\n  []\n\n8.  Klicka på knappen create new cable pegboard i verktygsfältet.\n\n  []\n\n9.  Klicka på knappen create new inventory shelf i verktygsfältet.\n\n  []\n\n10. Lägg till två Cisco-routrar modell 1841 och en Cisco switch modell 2960 på hyllan.\n\n  []\n\n11. Lägg till följande kablar och häng dem på en pegboard:\n\n    a.  3 gröna raka kablar\n\n    b.  1 orange korskabel.\n\n    c.  2 ljusblå konsolkablar.\n\n    d.  1 mörkblå seriekabel.\n\n  []\n\n12. Lägg till en stationär dator och en bärbar dator och ställ dem på bordet.\n\n  []\n\n13. Sätt i dessa två routrar och switch i racket. Se till att det finns ett utrymme mellan varje enhet i racket.\n\n  []\n\n14. Ändra display namn för stationär dator till PC1 , och för bärbar dator till PC2 .\n\n  []\n\n15. Ändra switch display namn så att det blir SW1 .\n\n  []\n\n16. Lägg till HWIC-2T -modulen på plats 0 på höger sida på båda Cisco-routrarna. Detta är en seriell modul som används för att ansluta två routrar tillsammans med seriell kabel.\n\n  []\n\n17. Slå på båda routrarna.\n\n  []\n\n18. Ändra display namn för router som finns längst ner till R1 och den andra längs till R2.\n\n  []\n\n19. Anslut PC1 till port fa0/10 på SW1 med en rak kabel. Så här vi göra det:\n\n20. Klicka på valfri grön rak kabel från pegboard.\n\n21. Högerklicka på datorn och välj inspect front.\n\n  []\n\n22. Klicka på Ethernet nätverkskort på den stationära datorn 1. Se till att en ethernetkabel nu har anslutits till PC1.\n\n  []\n\n23. Högerklicka på switch inuti racket och välj Inspect front .\n\n  []\n\n24. Klicka för att välja port fa0/10 . Se till att en grön ethernet kabel är ansluten till switch port.\n\n  []\n\n25. Upprepa samma steg 20-23 för att ansluta den bärbara datorn (PC2) till SW1 port fa0/20 . Se till att SW1 har två gröna ethernet kablar anslutna.\n\n  []\n\n26. Se till att både PC1 och PC2 är anslutna till SW1.\n\n  []\n\n27. Upprepa samma steg som tidigare för att ansluta en ny rak kabel mellan SW1 port fa0/24 och R1 fa0/0 . Se till att ethernet kabeln är ansluten mellan SW1 och R1.\n\n  []\n\n  []\n\n28. Anslut R1 och R2 med seriekabel, så här vi göra det:\n\n29. Klicka på den blå seriell kabel som ligger på pegboard.\n\n30. Högerklicka på R1 och välj Inspect Front .\n\n  []\n\n31. Klicka på serieporten s0/0/0 och se till att seriell kable nu är ansluten till R1-porten.\n\n  []\n\n32. Upprepa steg 29-30 för att ansluta seriell kable till R2 serial port s0/0/0 . Se till seriell kable nu är ansluten till R2.\n\n  []\n\n33. Vi behöver konfigurera SW1 med kommandon och för att göra det måste vi ansluta konsol kabeln till SW1. så här vi göra det:\n\n34. Klicka på konsol ljusblå kabel på pegboard.\n\n35. Högerklicka stationär dator och välj Inspect Front .\n\n36. Klicka på RS-232 porten.\n\n  []\n\n37. Högerklicka SW1 och välj Inspect Rear .\n\n  []\n\n38. Klicka på konsol porten och se till att konsol kabeln är ansluten.\n\n  []\n\n39. Klicka på stationär PC1 och välj Terminal\n\n  []\n\n40. Klicka på OK\n\n  []\n\n  39. Se till att terminalfönstret öppnas och switch är redo för att ta emot kommandot.\n\n  []\n\n41. Vi behöver konfigurera R1 med kommandon och för att göra det behöver vi ansluta en annan konsolkabel, så här vi göra det:\n\n42. Klicka på konsol kabeln från pageboard.\n\n43. Högerklicka på den bärbara datorns PC2 och välj Inspect front.\n\n44. Klicka på RS232 porten på den bärbara datorn och se till att konsol kabeln nu är ansluten till den bärbara datorns seriell port.\n\n  []\n\n45. Högerklicka på routern R1 och välj Inspect front.\n\n46. Klicka på konsol porten och se till att konsol kable nu är ansluten till R1 konsol porten.\n\n  []\n\n47. Klicka på bärbar dator 2 och välj Terminal . Klicka på OK för att öppna terminalen och kontrollera att du kan komma åt R1 terminalen. R1 är redo för att ta emot kommandot.\n\n  []\n\n48. Klicka på IP Configuration och konfigurera stationär dator PC1 med följande:\n\n-   IP adress: 192.168.1.10\n\n-   Subnätmask: 255.255.255.0\n\n-   Default Gateway: 192.168.1.1\n\n[]\n\n[]\n\n49. Konfigurera bärbar PC2 med följande:\n\n-   IP-adress: 192.168.1.20\n\n-   Subnätmask: 255.255.255.0\n\n-   Standardgateway: 192.168.1.1\n\n[]\n\n50. Klicka på Command Prompt på stationär PC1 och bärbar PC2 och se till att de kan ping varandra utan problem.\n\n  []\n\n[]\n\n51. Om vi behöver ansluta samma konsolkabel som redan är ansluten R1 till R2 och verifiera att vi kan komma åt R2-terminal konsolen, så här vi göra det:\n\n52. Högerklicka på R1 och välj Inspect Front .\n\n  []\n\n53. Högerklicka på R2 och välj Inspect Front . Kontrollera att båda routrarna visas samtidigt.\n\n  []\n\n54. Koppla bort konsol kabeln från R1 konsol port och återanslut den till R2 konsol port. Detta kan göras genom att dra och släppa kabeln.\n\n55. Se till att konsol kabeln nu är ansluten till R2.\n\n  []\n\n56. Klicka på Terminal- programmet från bärbar PC2 och se till att du kan komma åt R-terminal konsol.\n\n  []\n\n57. Om vi behöver ta bort någon typ av kabel måste vi högerklicka på vilken kabel vi vill ta bort den och välja Delete Cable.\n\n  []\n\n58. Om vi behöver ta bort någon enhet, till exempel en dator, switch eller router, högerklickar vi på den enhet som ska tas bort och väljer Delete Device . Klicka på Delete knappen för att bekräfta borttagningen.\n\n  []\n\n59. Om vi behöver ta bort själva racket måste vi högerklicka och välja Delete rack. Klicka på Yes för att bekräfta borttagningen.\n\n  []\n\n60. Vi kan ta bort bordet,pegboard och hyllan genom att använda samma tidigare steg.", "i": true}, {"n": 0, "t": "Labb 2: Cisco IOS grundkonfiguration", "b": "Cisco IOS Lab 2\n\nPart 1: Koppla den fysiska topologin\n\n1.  Anslut en stationär dator, en switch -modell 2960 samt med en router modell 1841 tillsammans via raka kablar.\n\n2.  Lägg till nödvändiga etiketter till PC:en, switchen och en router enligt topologin.\n\n3.  Byta display namnen för datorn, switchen och routern enligt topologin.\n\n4.  Anslut en konsolkabel mellan PC-10 (RS232) och routern \"R1\" (Console).\n\n5.  Konfigurera PC-10:\n\n    -   IP adress: 192.168.1.10\n\n    -   Subnet mask: 255.255.255.0\n\n    -   Default Gateway: 192.168.1.1\n\n[En bild som visar text, enhet, mätare Automatiskt genererad beskrivning]\n\nPart 2: Säkra R1 ett Privilege läge med lösenord\n\n1.  Byta hostnamn till R1.\n\n  Router# configure ter\n\n  Router(config)#hostname R1\n\n2.  Säkra ett privilege läge med en authentication nivå 0 och ett lösenord som t.ex. cisco via kommandot:\n\n  R1# configure ter\n\n  R1(config)# enable password cisco\n\n3.  Byt till privilege läget och visa running konfiguration via kommandot:\n\n  R1(config)# exit\n\n  R1# show running-config\n\n  Observera att lösenordet har sparats som plain-text utan kryptering (nivå 0), det betyder att lösenordet har sparats med authentication nivå 0.\n\n4.  Ta bort nuvarande lösenordet via kommandot:\n\n  R1(config)# no enable password\n\n5.  Säkra privilege läget med en authentication nivå 5 och ett lösenordet som t.ex\n\n  enpass via kommandot:\n\n  R1(config)# enable secret enpass\n\n6.  Backa till User EXEC läget sedan byt till privilege läget och bekräfta att du kan logga in med lösenordet enpass\n\n7.  Visa running configuration och observera att lösenordet har sparats med ett krypterat format.\n\n  R1# show running-config\n\nPart 3: Säkra en konsol linje med ett lösenord\n\n8.  Säkra en konsol linje med ett lösenord som t.ex conpass via kommandot:\n\n  R1>enable\n\n  R1#config terminal\n\n  R1(config)# line console 0\n\n  R1(config-line)# password conpass\n\n  R1(config-line)# login\n\n  R1(config-line)# exit\n\n  Backa till User EXEC läget och bekräfta att du kan logga in i konsol med lösenordet conpass, sedan byt till privilege läget och bekräfta att kan logga in med lösenordet enpass.\n\n  Part 4: Kryptera alla lösenord som sparas på running configuration\n\n9.  Visa running configuration och observera att konsollinjens lösenord har sparats på running configuration med ett okrypterat format.\n\n  R1# show running-config\n\n10. Kryptera alla lösenord som redan har sparats samt alla lösenord som kommer att sparas senare.\n\n  R1# configure ter\n\n  R1(config)# service password-encryption\n\n  R1(config)# exit\n\n  Visa running configuration igen och observera att konsol linjens lösenord har sparats på\n\n  running configuration med ett krypterat format med nivå 7.\n\nPart 5: Skapa ett Banner meddelande på en router\n\n11. Skapa ett banner meddelande på en router som “ACCESS TO THIS ROUTER IS NOT ALLOWED!” via kommandot:\n\n  R1# configure ter\n\n  R1(config)# banner motd #ACCESS TO THIS ROUTER IS NOT ALLOWED!#\n\n  Backa till User EXEC läget och bekräfta att du kan logga in i konsol med lösenordet conpass, sedan byt till privilege läget och bekräfta att kan logga in med lösenordet enpass. Bekräfta att banner meddelande visas.\n\nPart 6: Aktivera logging synchronous på en konsol linje\n\n12. Aktivera logging synchronous på en konsol linje via kommandot:\n\n  R1>enable\n\n  R1#config terminal\n\n  R1(config)# line console 0\n\n  R1(config-line)# logging synchronous\n\n  R1(config-line)# exit\n\n  Detta för att hindra störning av “syslog” meddelande som dyker upp medan en administratör kör IOS kommandona.\n\n  Syslog (Standard for Logging messages): meddelande genereras av routrar och switchar för att informera oss om allt som har hänt.\n\nPart 7: Inaktivera domain lookup och aktivera Telnet på router med lösenord\n\n13. Inaktivera DNS domain lookup på routern via kommandot:\n\n  R1>enable\n\n  R1#config terminal\n\n  R1(config)# no ip domain-lookup\n\n  Detta för att hindra router från att fastna i 50 sekunder ifall en administratör gör något stavfel. Anledningen till att detta har fastnat på grund av att router kommer att söka i topologi på DNS server för upplösning.\n\n  OBS: Kör du inte det här kommandot och router fastnade, behöver du vänta 50 sekunder eller tryck på CTRL+SHIFT+6 på tangentbordet för att släppa omgående.\n\n14. Aktivera endast Telnet på alla virtuella linjer med ett lösenord som till exempel vtypass\n\n  via kommandon:\n\n  R1#config terminal\n\n  R1(config)# line vty 0 15\n\n  R1(config-line)# password vtypass\n\n  R1(config-line)# login\n\n  R1(config-line)# transport input telnet\n\n  R1(config-line)# exit\n\n  vty: Virtual teletype.\n\n15. Spara alla tidigare konfigurationer (running-configurations) på NVRAM via kommandot:\n\n  R1# copy running-config startup-config\n\n16. Kör running configuration och observera alla konfigurationer.\n\n  R1# show running-config\n\nPart 8: Att ta bort sparade konfigurationer (Göra inte de följande kommandot, annars kommer alla dina konfigurationer att bli borta!)\n\n17. Om man vill ta bort sparade konfigurationer och återställa routern till fabriksinställningar exekveras:\n\n  R1# erase startup-config\n\n  Kommandot tar bort filen i NVRAM-minnet, men Running-config finns fortfarande där.\n\n18. Ta bort running-config genom att exekvera kommandot:\n\n  R1# reload\n\n  Verifiera att du inte vill spara konfiguration", "i": true}, {"n": 0, "t": "Lab: Calculating IPv4 Subnets (exempel)", "b": "Lab – Calculating IPv4 Subnets\n\n     The following example shows a sample problem along with the solution for solving this problem:\n\n                                                                     Given:\n\n                Host IP Address:                                                   172.16.77.120\n                Original Subnet Mask                                               255.255.0.0\n                New Subnet Mask:                                                   255.255.240.0\n\n                                                                      Find:\n\n                Number of Subnet Bits                                              4\n                Number of Subnets Created                                          16\n                Number of Host Bits per Subnet                                     12\n                Number of Hosts per Subnet                                         4,094\n                Network Address of this Subnet                                     172.16.64.0\n                IPv4 Address of First Host on this Subnet                          172.16.64.1\n                IPv4 Address of Last Host on this Subnet                           172.16.79.254\n                IPv4 Broadcast Address on this Subnet                              172.16.79.255\n\n     Let’s analyze how this table was completed.\n     The original subnet mask was 255.255.0.0 or /16. The new subnet mask is 255.255.240.0 or /20. The\n     resulting difference is 4 bits. Because 4 bits were borrowed, we can determine that 16 subnets were created\n                4\n     because 2 = 16.\n     The new mask of 255.255.240.0 or /20 leaves 12 bits for hosts. With 12 bits left for hosts, we use the\n                         12\n     following formula: 2 = 4,096 – 2 = 4,094 hosts per subnet.\n     Binary ANDing will help you determine the subnet for this problem, which results in the network 172.16.64.0.\n\n© 2015 Cisco and/or its affiliates. All rights reserved. This document is Cisco Public.                       Page 1 of 3\n\nLab – Calculating IPv4 Subnets\n\n     Finally, you need to determine the first host, last host, and broadcast address for each subnet. One method to\n     determine the host range is to use binary math for the host portion of the address. In our example, the last 12\n     bits of the address is the host portion. The first host would have all significant bits set to zero and the least\n     significant bit set to 1. The last host would have all significant bits set to 1 and the least significant bit set to 0.\n                                                                         rd       th\n     In this example, the host portion of the address resides in the 3 and 4 octets.\n                                  st                       nd                        rd                    th\n     Description                  1 Octet                 2     Octet                3 Octet             4 Octet   Description\n\n  Network/Host              nnnnnnnn                 nnnnnnnn                   nnnnhhhh             hhhhhhhh      Subnet Mask\n\n  Binary                    10101100                 00010000                   01000000             00000001      First Host\n\n  Decimal                   172                      16                         64                   1             First Host\n\n  Binary                    10101100                 00010000                   01001111             11111110      Last Host\n\n  Decimal                   172                      16                         79                   254           Last Host\n\n  Binary                    10101100                 00010000                   01001111             11111111      Broadcast\n\n  Decimal                   172                      16                         79                   255           Broadcast\n\nStep 1: Fill out the tables below with appropriate answers given the IPv4 address, original\n        subnet mask, and new subnet mask.\n     a. Problem 1:\n\n                                                                     Given:\n\n                Host IP Address:                                                     192.168.200.139\n                Original Subnet Mask                                                 255.255.255.0\n                New Subnet Mask:                                                     255.255.255.224\n\n                                                                        Find:\n\n                Number of Subnet Bits\n                Number of Subnets Created\n                Number of Host Bits per Subnet\n                Number of Hosts per Subnet\n                Network Address of this Subnet\n                IPv4 Address of First Host on this Subnet\n                IPv4 Address of Last Host on this Subnet\n                IPv4 Broadcast Address on this Subnet\n\n© 2015 Cisco and/or its affiliates. All rights reserved. This document is Cisco Public.                                  Page 2 of 3\n\nLab – Calculating IPv4 Subnets\n\n     b. Problem 2:\n\n                                                                 Given:\n\n             Host IP Address:                                                  172.22.32.12\n             Original Subnet Mask                                              255.255.0.0\n             New Subnet Mask:                                                  255.255.224.0\n\n                                                                  Find:\n\n             Number of Subnet Bits\n             Number of Subnets Created\n             Number of Host Bits per Subnet\n             Number of Hosts per Subnet\n             Network Address of this Subnet\n             IPv4 Address of First Host on this Subnet\n             IPv4 Address of Last Host on this Subnet\n             IPv4 Broadcast Address on this Subnet\n\n© 2015 Cisco and/or its affiliates. All rights reserved. This document is Cisco Public.        Page 3 of 3", "i": true}, {"n": 0, "t": "Lab: Calculating IPv4 Subnets (uppgifter 3–5)", "b": "Lab – Calculating IPv4 Subnets\n\n     d. Problem 3:\n\n                                                                     Given:\n\n                Host IP Address:                                                   192.168.1.245\n                Original Subnet Mask                                               255.255.255.0\n                New Subnet Mask:                                                   255.255.255.252\n\n                                                                      Find:\n\n                Number of Subnet Bits\n                Number of Subnets Created\n                Number of Host Bits per Subnet\n                Number of Hosts per Subnet\n                Network Address of this Subnet\n                IPv4 Address of First Host on this Subnet\n                IPv4 Address of Last Host on this Subnet\n                IPv4 Broadcast Address on this Subnet\n\n     e. Problem 4:\n\n                                                                     Given:\n\n                Host IP Address:                                                   128.107.0.55\n                Original Subnet Mask                                               255.255.0.0\n                New Subnet Mask:                                                   255.255.255.0\n\n                                                                      Find:\n\n                Number of Subnet Bits\n                Number of Subnets Created\n                Number of Host Bits per Subnet\n                Number of Hosts per Subnet\n                Network Address of this Subnet\n                IPv4 Address of First Host on this Subnet\n                IPv4 Address of Last Host on this Subnet\n                IPv4 Broadcast Address on this Subnet\n\n© 2015 Cisco and/or its affiliates. All rights reserved. This document is Cisco Public.              Page 1 of 2\n\nLab – Calculating IPv4 Subnets\n\n     f.   Problem 5:\n\n                                                                     Given:\n\n                Host IP Address:                                                   192.135.250.180\n                Original Subnet Mask                                               255.255.255.0\n                New Subnet Mask:                                                   255.255.255.248\n\n                                                                      Find:\n\n                Number of Subnet Bits\n                Number of Subnets Created\n                Number of Host Bits per Subnet\n                Number of Hosts per Subnet\n                Network Address of this Subnet\n                IPv4 Address of First Host on this Subnet\n                IPv4 Address of Last Host on this Subnet\n                IPv4 Broadcast Address on this Subnet\n\nReflection\n     Why is the subnet mask so important when analyzing an IPv4 address?\n\n© 2015 Cisco and/or its affiliates. All rights reserved. This document is Cisco Public.              Page 2 of 2", "i": true}]}, "Ov": {"name": "Övningar sida 1 (viktig)", "pages": [{"n": 0, "t": "Övningar med lösningar", "b": "Practice Subnetting Lösning\n\nQuestion #1\n\nWhat is the range of assignable IP addresses for a subnet containing an IP\n\naddress of 172.16.1.10 /19?\n\na. 172.16.0.1 – 172.16.31.254\n\nb. 172.16.0.1 – 172.16.63.254\n\nc. 172.16.0.0 – 172.16.31.255\n\nd. 172.16.0.1 – 172.16.31.255\n\ne. 172.16.0.0 – 172.16.63.254\n\nWe need to calculate network address:\n\n172.16.1.10\n\n/19 —-> 255.255.224.0\n\n10101100.00010000.00000001.00001010\n\n11111111.11111111.11100000.00000000\n\n—------------------------------------\n\n10101100.00010000.00000000.00000000 —-> 172.16.0.0 (nätverksadress)\n\n11100000\n\nInterval = 32\n\n172.16.0.0 172.16.32.0\n\n—-----------------------------\n\n172.16.0.1 (F)\n\n172.16.31.254 (S)\n\n172.16.31.255 (B)\n\nRätt Svar: a\n\nQuestion #2\n\nYou are assigning IP addresses to hosts in the 192.168.4.0 /26 subnet. Which\n\ntwo of the following IP addresses are assignable IP addresses that reside in that\n\nsubnet?\n\na. 192.168.4.0\n\nb. 192.168.4.63\n\nc. 192.168.4.62\n\nd. 192.168.4.32\n\ne. 192.168.4.64\n\n/26 —--> 255.255.255.192 —---> 11111111.11111111.11111111.11000000\n\n11000000\n\nInterval = 64\n\n192.168.4.0 192.168.4.64\n\n—----------------------------------------------\n\n192.168.4.1 (F)\n\n192.168.4.32\n\n192.168.4.62 (S)\n\n192.168.4.63 (B)\n\nRätt Svar: c,d\n\nQuestion #3\n\nA host in your network has been assigned an IP address of 192.168.181.182 /25.\n\nWhat is the subnet to which the host belongs?\n\na. 192.168.181.128 /25\n\nb. 192.168.181.0 /25\n\nc. 192.168.181.176 /25\n\nd. 192.168.181.192 /25\n\ne. 192.168.181.160 /25\n\nVi räkna nätverksadressen:\n\n/25 —---> 255.255.255.128\n\n192.168.181.182\n\n255.255.255.128\n\n11000000.10101100.10110101.10110110\n\n11111111.11111111.11111111.10000000\n\n—------------------------------------\n\n11000000.10101100.10110101.10000000 —---> 192.168.181.128 (network adress eller subnet id)\n\nRätt Svar: a\n\nQuestion #4\n\nYou are working with a Class B network with the private IP address of 172.16.0.0\n\n/16. You need to maximize the number of broadcast domains, where each\n\nbroadcast domain can accommodate 1000 hosts. What subnet mask should you\n\nUse?\n\na. /22\n\nb. /23\n\nc. /24\n\nd. /25\n\ne. /26\n\nAntal hosts = 2^host bitar - 2\n\n1000 = 2^host bitar - 2\n\nWe behöver minst 10 host bitar\n\n2^10 - 2 = 1024 (det är närmast till 1000)\n\n32 = network bits + host bits\n\n32 = network bits + 10\n\n32 - 10 = network bits\n\nnetwork bits = 22 dvs att subnet mask är /22\n\nRätt svar: a\n\nQuestion #5\n\nWhat is the directed broadcast address of a subnet containing an IP address of\n\n172.16.1.10 /19?\n\na. 172.16.15.255\n\nb. 172.16.31.255\n\nc. 172.16.255.255\n\nd. 172.16.95.255\n\ne. 172.16.0.255\n\nVi räknar nätverks addressen och interval:\n\n172.16.1.10\n\n/19 —--> 255.255.224.0\n\n10101100.00010000.00000001.00001010\n\n11111111.11111111.11100000.00000000\n\n—---------------------------------------------------\n\n10101100.00010000.00000000.00000000 —--> 172.16.0.0 (nätverks adress)\n\n11100000\n\nInterval = 32\n\n172.16.0.0 172.16.32.0\n\n—-----------------------------\n\n172.16.0.1 (F)\n\n172.16.31.254 (S)\n\n172.16.31.255 (B)\n\nRätt Svar: b\n\nQuestion #6\n\nA customer is using a Class C network of 192.168.10.0 subnetted with a 28-bit\n\nsubnet mask. How many subnets can be created by using this subnet mask?\n\na. 32\n\nb. 16\n\nc. 30\n\nd. 8\n\ne. 14\n\nOriginal subnet mask för Class C: 255.255.255.0\n\n/28 —-----> 255.255.255.240\n\n11111111.11111111.11111111.00000000\n\n11111111.11111111.11111111.11110000\n\nOriginal subnet mask har 8 host bitar\n\nNon-standard subnet mask har 4 host bitar\n\nSkillnad = 8 - 4 = 4 bitar (subnet bitar)\n\nAntal subnet = 2^subnet bitar\n\nAntal subnet = 2^4 = 16 subnet\n\nRätt Svar: b\n\nQuestion #7\n\nGiven a subnet of 172.16.56.0 /21, identify which of the following IP addresses\n\nbelong to this subnet. (Select 2.)\n\na. 172.16.54.129\n\nb. 172.16.62.255\n\nc. 172.16.61.0\n\nd. 172.16.65.255\n\ne. 172.16.64.1\n\n/21 —--> 255.255.248.0 —---> 11111111.11111111.11111000.00000000\n\nInterval = 11111000 —-> 8\n\n172.16.56.0 172.16.64.0\n\n—--------------------------------------------\n\n172.16.56.1 (F)\n\n172.16.61.0\n\n172.16.62.255\n\n172.16.63.0\n\n172.16.63.254 (S)\n\n172.16.63.255 (B)\n\nRätt Svar: b,c\n\nQuestion #8\n\nWhat is the subnet address of the IP address 192.168.5.55 with a subnet mask\n\nof 255.255.255.224?\n\na. 192.168.5.0 /27\n\nb. 192.168.5.16 /27\n\nc. 192.168.5.32 /27\n\nd. 192.168.5.48 /27\n\ne. 192.168.5.64 /27\n\nVi behöver räkna nätverksadress\n\n192.168.5.55\n\n255.255.255.224\n\n11000000.10101000.00000101.00110111\n\n11111111.11111111.11111111.11100000\n\n—-----------------------------------\n\n11000000.10101000.00000101.00100000 —----> 192.168.5.32 (nätverksadress, subnet id)\n\nRätt Svar: c\n\nQuestion #9\n\nYou are working for a company that will be using the 192.168.1.0 /24 private IP\n\naddress space for IP addressing inside their organization.\n\nThey have multiple geographical locations and want to carve up the 192.168.1.0\n\n/24 address space into subnets. Their largest subnet will need 13 hosts.\n\nWhat subnet mask should you use to accommodate at least 13 hosts per subnet,\n\nwhile maximizing the number of subnets that can be created?\n\na. 255.255.255.248\n\nb. 255.255.255.224\n\nc. 255.255.255.252\n\nd. 255.255.255.192\n\ne. 255.255.255.240\n\n255.255.255.248\n\n11111111.11111111.11111111.11111000\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^3 - 2 = 6 (passar inte)\n\n255.255.255.224\n\n11111111.11111111.11111111.11100000\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^5 - 2 = 30 (passar men mer än krav 13)\n\n255.255.255.252\n\n11111111.11111111.11111111.11111100\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^2 - 2 = 2 (passar inte)\n\n255.255.255.192\n\n11111111.11111111.11111111.11000000\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^6 - 2 = 62 (passar men mer än krav 13)\n\n255.255.255.224\n\n11111111.11111111.11111111.11110000\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^4 - 2 = 14 (passar bäst, närmast till 13)\n\nRätt Svar: e\n\nQuestion #10\n\nA customer is using a Class C network of 192.168.10.0 subnetted with a 28-bit\n\nsubnet mask. How many assignable addresses are available in each of the\n\nsubnets?\n\na. 32\n\nb. 16\n\nc. 30\n\nd. 8\n\ne. 14\n\n/28 —---> 255.255.255.240 —--> 11111111.11111111.11111111.11110000\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^4 - 2 = 14 hosts på varje subnät.\n\nRätt Svar: e\n\nQuestion #11\n\nAn IP address of 192.168.0.100 /27 belongs to which of the following subnets?\n\na. 192.168.0.92\n\nb. 192.168.0.128\n\nc. 192.168.0.64\n\nd. 192.168.0.96\n\ne. 192.168.0.32\n\nVi behöver räkna nätverksadressen:\n\nIP: 192.168.0.100\n\n/27 —---> 255.255.255.224\n\n11000000.10101000.00000000.01100100\n\n11111111.11111111.11111111.11100000\n\n—------------------------------------\n\n11000000.10101000.00000000.01100000 —---> 192.168.0.96 (nätverks address eller subnät id)\n\nRätt Svar: d\n\nQuestion #12\n\nWhat subnet mask should be used to subnet the 192.168.10.0 network to\n\nsupport the number of subnets and IP addresses per subnet shown in the\n\nfollowing topology?\n\n[]\n\na. 255.255.255.0\n\nb. 255.255.255.128\n\nc. 255.255.255.192\n\nd. 255.255.255.224\n\ne. 255.255.255.240\n\nObservera bilden att visa 4 subnät och markera att den största hosts är 50 hosts, dvs att vi söker om subnet mask som fyller krav med 4 subnät och 50 hosts eller närmaste till krav.\n\n255.255.255.0\n\nDet är standard subnet mask som bara ger oss ett subnet, han fyller inte krav med 4 subnet.\n\n255.255.255.128\n\n11111111.11111111.11111111.00000000 —--> Original subnet mask\n\n11111111.11111111.11111111.10000000 —--> Non-standard subnet mask\n\nSkillnad = 8 - 7 = 1 (subnet bitar)\n\nAntal subnet = 2^subnet bitar\n\nAntal subnet = 2^1 = 2 subnets (fyller inte krav med 4 subnet)\n\n255.255.255.192\n\n11111111.11111111.11111111.00000000 —--> Original subnet mask\n\n11111111.11111111.11111111.11000000 —--> Non-standard subnet mask\n\nSkillnad = 8 - 6 = 2 (subnet bitar)\n\nAntal subnet = 2^subnet bitar\n\nAntal subnet = 2^2 = 4 subnets (fyller krav med 4 subnet)\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^6 -2 = 62 hosts (fyller krav med 50 hosts)\n\n255.255.255.224\n\n11111111.11111111.11111111.00000000 —--> Original subnet mask\n\n11111111.11111111.11111111.11100000 —--> Non-standard subnet mask\n\nSkillnad = 8 - 5 = 3 (subnet bitar)\n\nAntal subnet = 2^subnet bitar\n\nAntal subnet = 2^3 = 8 subnets (fyller krav med 4 subnet)\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^5 -2 = 30 hosts (fyller inte krav med 50 hosts)\n\n255.255.255.240\n\n11111111.11111111.11111111.00000000 —--> Original subnet mask\n\n11111111.11111111.11111111.11110000 —--> Non-standard subnet mask\n\nSkillnad = 8 - 4 = 4 (subnet bitar)\n\nAntal subnet = 2^subnet bitar\n\nAntal subnet = 2^4 = 16 subnets (fyller krav med 4 subnet)\n\nAntal hosts = 2^host bitar - 2\n\nAntal hosts = 2^4 -2 = 14 hosts (fyller inte krav med 50 hosts)\n\nRätt Svar: c\n\n  -----------------------------------------------------------------------\n  Question                                Answers\n  --------------------------------------- -------------------------------\n  1                                       a\n\n  2                                       c,d\n\n  3                                       a\n\n  4                                       a\n\n  5                                       b\n\n  6                                       b\n\n  7                                       b,c\n\n  8                                       c\n\n  9                                       e\n\n  10                                      e\n\n  11                                      d\n\n  12                                      c\n  -----------------------------------------------------------------------", "i": true}]}};
 /* ============ UI ============ */
 const app=document.getElementById('app');
-const S={qs:[],i:0,score:0,results:[],done:false,title:'',redo:null};
+const S={qs:[],i:0,score:0,results:[],done:false,title:'',mode:'practice',deadline:0,timer:null,restart:null,timeUp:false};
+const CAT_NAMES={L1:'Lektion 1: Cisco IOS',L2:'Lektion 2: Teori subnätting','Subnätting':'Subnätting: räkna själv',L3:'Lektion 3: DHCPv4',L4:'Lektion 4: Statisk routing',Lab:'Labbar 1 och 2',Routing:'Läsa routingtabell',Scenario:'Konfigurationsscenarier','Binärt':'Binärt'};
 
+/* ----- statistik (sparas i webbläsaren, valfritt) ----- */
+function loadStats(){ try{ return JSON.parse(localStorage.getItem('nv-stats')||'{}')||{}; }catch(e){ return {}; } }
+function saveStats(st){ try{ localStorage.setItem('nv-stats',JSON.stringify(st)); }catch(e){} }
+function recordResult(cat,ok){ if(!CAT_NAMES[cat]) return; const st=loadStats(); const c=st[cat]||(st[cat]={r:0,t:0}); c.t++; if(ok) c.r++; saveStats(st); }
+
+/* ----- byggare ----- */
+function poolFor(cat,n){
+  if(cat==='L1'||cat==='L3'||cat==='L4') return buildLesson(cat,n);
+  if(cat==='L2') return sample(BANK.filter(b=>b.cat==='L2'),n);
+  if(cat==='Subnätting') return buildSubnet('medel',n,true,['tabell','vilket','prefix','hosts','tilldelbar','topologi','magisk','hostsmetod','topometod']);
+  if(cat==='Lab') return sample(BANK.filter(b=>b.cat==='Lab'),n);
+  if(cat==='Routing') return Array.from({length:n},genRouteRead);
+  if(cat==='Scenario') return Array.from({length:Math.min(n,4)},genScenario);
+  if(cat==='Binärt') return Array.from({length:n},genBinary);
+  return [];
+}
+function buildWeak(){
+  const st=loadStats();
+  const cats=Object.keys(CAT_NAMES).map(c=>{ const s=st[c]||{r:0,t:0}; return {c,acc:s.t>=3?s.r/s.t:.5}; }).sort((a,b)=>a.acc-b.acc);
+  const counts=[10,6,4]; let q=[];
+  cats.slice(0,3).forEach((x,i)=>q.push(...poolFor(x.c,counts[i])));
+  return shuffle(q);
+}
+
+/* ----- hem ----- */
 function home(){
-  S.qs=[];
+  stopTimer(); toolsBtn.hidden=false; setTools(window.innerWidth>=900); S.qs=[]; S.done=false;
+  const st=loadStats(), cats=Object.keys(CAT_NAMES).filter(c=>st[c]&&st[c].t>0);
+  const statCard=cats.length?`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Din statistik</h2><span class="row"><button id="weak" class="primary">Träna svagaste</button><button id="clrst">Nollställ</button></span></div>
+    ${cats.map(c=>{ const s=st[c], p=Math.round(s.r/s.t*100); return `<div class="srow"><span>${CAT_NAMES[c]}</span><div class="bar sm"><i style="width:${p}%"></i></div><b>${p}%</b><span class="muted">${s.r}/${s.t}</span></div>`; }).join('')}</div>`:'';
   app.innerHTML=`
   <h1>Nätverksprov</h1>
-  <p class="sub">Övningsprov inför teoriprovet. Cisco IOS, IPv4-subnätting, DHCPv4 och statisk routing (Lektion 1–4). Allt rättas direkt, och subnätting räknar du själv.</p>
-  <div class="card"><h2>Välj prov</h2>
+  <p class="sub">Övningsprov inför teoriprovet: Cisco IOS, IPv4-subnätting, DHCPv4 och statisk routing (Lektion 1–4).</p>
+  <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Studera materialet</h2><span class="muted">Alla lektioner och labbar, med Marwans ⭐ viktiga sidor markerade.</span></div><button class="primary" data-m="study">Öppna</button></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Provläge</h2><span class="muted">Tidtagning, ingen rättning förrän i slutet, inga tips eller verktyg.</span></div><button class="primary" data-m="exam">Starta provläge</button></div></div>
+  <div class="card"><h2>Träna</h2>
     <div class="grid">
-      <button class="menu" data-m="mixed"><b>Blandat teoriprov</b><span>30 frågor från alla lektioner</span></button>
+      <button class="menu" data-m="mixed"><b>Blandat prov</b><span>30 frågor från alla lektioner</span></button>
       <button class="menu" data-m="L1"><b>Lektion 1: Cisco IOS</b><span>Flerval och kommandon</span></button>
       <button class="menu" data-m="L2"><b>Lektion 2: Subnätting</b><span>Teori och uträkningar</span></button>
       <button class="menu" data-m="L3"><b>Lektion 3: DHCPv4</b><span>DORA, relay, kommandon</span></button>
       <button class="menu" data-m="L4"><b>Lektion 4: Statisk routing</b><span>Routes, default route, koder</span></button>
-      <button class="menu" data-m="cmd"><b>Kommandon</b><span>Skriv kommandot själv</span></button>
       <button class="menu" data-m="subnet"><b>Subnätting: räkna själv</b><span>Slumpade uppgifter, välj nivå</span></button>
+      <button class="menu" data-m="binar"><b>Binärövning</b><span>Decimalt och binärt</span></button>
+      <button class="menu" data-m="cmd"><b>Kommandon</b><span>Skriv kommandot själv</span></button>
+      <button class="menu" data-m="scen"><b>Konfigurationsscenarier</b><span>Skriv flera kommandon i rad</span></button>
+      <button class="menu" data-m="routing"><b>Läsa routingtabell</b><span>Tolka show ip route</span></button>
+      <button class="menu" data-m="lab"><b>Labbar 1 och 2</b><span>Kablar, portar, lösenord</span></button>
+      <button class="menu" data-m="cheat"><b>Fusklapp</b><span>Samlad sida, kan skrivas ut som PDF</span></button>
     </div>
   </div>
+  ${statCard}
   <div class="card" id="opts" hidden></div>
-  <p class="muted" style="font-size:.85rem">Tips: Tryck Enter för att rätta och för att gå till nästa fråga. Kommandon får förkortas (t.ex. <code>copy run start</code>).</p>`;
+  <p class="muted" style="font-size:.85rem">Enter rättar och går vidare. Kommandon får förkortas (t.ex. <code>copy run start</code>). Fungerar offline när sidan har laddats en gång.</p>
+  <div style="height:64px"></div>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choose(b.dataset.m));
+  const w=document.getElementById('weak'); if(w) w.onclick=()=>launch('Träna svagaste',buildWeak);
+  const c=document.getElementById('clrst'); if(c) c.onclick=()=>{ if(confirm('Nollställ statistiken?')){ saveStats({}); home(); } };
 }
 function choose(m){
-  const o=document.getElementById('opts'); o.hidden=false;
+  const o=document.getElementById('opts');
+  const open=html=>{ o.hidden=false; o.innerHTML=html; o.scrollIntoView({behavior:'smooth',block:'nearest'}); };
+  if(m==='exam'){
+    open(`<h2>Provläge: inställningar</h2><div class="row" style="margin-bottom:10px"><label>Antal frågor <select id="en"><option>20</option><option selected>30</option><option>40</option></select></label>
+      <label>Tid <select id="et"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option></select></label></div>
+      <p class="muted" style="margin:0 0 10px">Du får ingen återkoppling under provet. Facit och förklaringar visas först i slutet. Skippade och obesvarade frågor räknas som fel.</p><button class="primary" id="go">Starta</button>`);
+    document.getElementById('go').onclick=()=>{ const n=+document.getElementById('en').value, t=+document.getElementById('et').value; launch('Provläge',()=>buildMixed(n),{mode:'exam',minutes:t}); };
+    return;
+  }
   if(m==='subnet'){
-    o.innerHTML=`<h2>Subnätting: inställningar</h2>
+    open(`<h2>Subnätting: inställningar</h2>
     <div class="row" style="margin-bottom:10px"><label>Nivå <select id="lvl"><option value="lätt">Lätt (klass C)</option><option value="medel" selected>Medel (klass B och C)</option><option value="svår">Svår (A, B och C)</option></select></label>
     <label>Antal <select id="cnt"><option>10</option><option selected>20</option><option>40</option></select></label></div>
     <div class="opts" style="margin-bottom:10px">
@@ -596,65 +826,95 @@ function choose(m){
       <label><input type="checkbox" value="topometod" checked> Räkna subnät och hosts mask för mask</label>
     </div>
     <label class="opts"><input type="checkbox" id="full" checked> Ta med subnätbitar, antal subnät, hostbitar och hosts i tabellen</label><br><br>
-    <button class="primary" id="go">Starta</button>`;
+    <button class="primary" id="go">Starta</button>`);
     document.getElementById('go').onclick=()=>{
-      const types=[...o.querySelectorAll('.opts input[value]:checked')].map(x=>x.value);
-      start('Subnätting',buildSubnet(document.getElementById('lvl').value,+document.getElementById('cnt').value,document.getElementById('full').checked,types));
+      const types=[...o.querySelectorAll('.opts input[value]:checked')].map(x=>x.value), lvl=document.getElementById('lvl').value, cnt=+document.getElementById('cnt').value, full=document.getElementById('full').checked;
+      launch('Subnätting',()=>buildSubnet(lvl,cnt,full,types));
     };
-    o.scrollIntoView({behavior:'smooth'}); return;
+    return;
   }
-  if(m==='mixed'){ start('Blandat teoriprov',buildMixed(30)); return; }
-  if(m==='cmd'){ start('Kommandon',shuffle(CMDS).slice(0,20)); return; }
   const names={L1:'Lektion 1: Cisco IOS',L2:'Lektion 2: Subnätting',L3:'Lektion 3: DHCPv4',L4:'Lektion 4: Statisk routing'};
-  start(names[m],buildLesson(m,20));
+  if(m==='mixed') return launch('Blandat prov',()=>buildMixed(30));
+  if(m==='cmd') return launch('Kommandon',()=>shuffle(CMDS).slice(0,20));
+  if(m==='scen') return launch('Konfigurationsscenarier',()=>Array.from({length:8},genScenario));
+  if(m==='routing') return launch('Läsa routingtabell',()=>Array.from({length:12},genRouteRead));
+  if(m==='lab') return launch('Labbar 1 och 2',()=>sample(BANK.filter(b=>b.cat==='Lab'),20));
+  if(m==='binar') return launch('Binärövning',()=>Array.from({length:15},genBinary));
+  if(m==='cheat') return cheat();
+  if(m==='study') return study('L1',false);
+  launch(names[m],()=>buildLesson(m,20));
 }
-function start(title,qs){ S.title=title; S.qs=qs; S.i=0; S.score=0; S.results=[]; S.done=false; render(); window.scrollTo(0,0); }
+function launch(title,builder,opts){ opts=opts||{}; S.restart=()=>launch(title,builder,opts); start(title,builder(),opts); }
+function stopTimer(){ if(S.timer){ clearInterval(S.timer); S.timer=null; } }
+function tick(){
+  const left=Math.max(0,Math.round((S.deadline-Date.now())/1000)), el=document.getElementById('timer');
+  if(el){ el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); el.style.color=left<300?'var(--bad)':''; }
+  if(left<=0){ stopTimer(); S.timeUp=true; finish(); }
+}
+function start(title,qs,opts){
+  opts=opts||{}; stopTimer();
+  S.title=title; S.qs=qs; S.i=0; S.score=0; S.results=[]; S.done=false; S.timeUp=false; S.mode=opts.mode||'practice';
+  if(S.mode==='exam'){ S.deadline=Date.now()+opts.minutes*60000; S.timer=setInterval(tick,1000); setTools(false); toolsBtn.hidden=true; }
+  else toolsBtn.hidden=false;
+  render(); app.scrollTop=0;
+}
 
+/* ----- fråga ----- */
 function render(){
   if(S.i>=S.qs.length) return finish();
-  const q=S.qs[S.i]; q.shuf = q.shuf || (q.opts?shuffle(q.opts):null); q.state=null;
-  const pct=Math.round(S.i/S.qs.length*100);
+  const q=S.qs[S.i]; q.shuf=q.shuf||(q.opts?shuffle(q.opts):null); q.state=null;
+  const exam=S.mode==='exam', pct=Math.round(S.i/S.qs.length*100);
   let body='';
   if(q.kind==='mcq'||q.kind==='multi'){
     body=q.shuf.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${q.kind==='multi'?'☐':String.fromCharCode(65+j)}</span><span>${esc(o.text)}</span></button>`).join('');
-    if(q.kind==='multi') body='<p class="muted" style="margin:0 0 8px">Flera kan vara rätt.</p>'+body;
+    if(q.kind==='multi') body='<p class="muted" style="margin:0 0 6px">Flera kan vara rätt.</p>'+body;
   } else if(q.kind==='fields'){
+    const ph=f=>f.type==='ip'?'0.0.0.0':f.type==='int'?'tal':f.type==='prefix'?'/24':f.type==='bin'?'11111111.11111111.11111111.00000000':f.type==='bin8'?'00000000':'mask eller /prefix';
+    const im=f=>(f.type==='int'||f.type==='bin8'||f.type==='bin')?'numeric':'decimal';
     body=(q.given.length?`<div class="given">${q.given.map(g=>`<div><span class="muted">${g[0]}</span><b class="mono">${esc(g[1])}</b></div>`).join('')}</div>`:'')+
-      q.fields.map((f,j)=>(f.group&&(j===0||q.fields[j-1].group!==f.group)?`<h4 class="grp mono">${esc(f.group)}</h4>`:'')+`<label class="f"><span>${f.label}</span>${f.type==='sel'?`<select data-f="${j}"><option value="">Välj…</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" data-f="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.type==='ip'?'0.0.0.0':f.type==='int'?'tal':f.type==='prefix'?'/24':f.type==='bin'?'11111111.11111111.11111111.00000000':'mask eller /prefix'}">`}<span class="mark"></span></label>`).join('');
+      `<div class="fgrid">`+q.fields.map((f,j)=>(f.group&&(j===0||q.fields[j-1].group!==f.group)?`<h4 class="grp mono">${esc(f.group)}</h4>`:'')+
+      `<label class="f"><span>${f.label}</span>${f.type==='sel'?`<select data-f="${j}"><option value="">Välj…</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" data-f="${j}" inputmode="${im(f)}" enterkeyhint="next" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph(f)}">`}<span class="mark"></span></label>`).join('')+`</div>`;
   } else if(q.kind==='cmd'){
-    body=`<label class="f" style="grid-template-columns:1fr"><input type="text" data-f="0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv kommandot"></label>`;
+    body=`<label class="f"><span>Kommando</span><input type="text" data-f="0" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Skriv kommandot"><span class="mark"></span></label>`;
+  } else if(q.kind==='script'){
+    body=`<textarea id="scr" class="scr" rows="9" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ett kommando per rad"></textarea>`;
   }
   app.innerHTML=`
-    <div class="row" style="justify-content:space-between"><b>${esc(S.title)}</b><span class="muted">Fråga ${S.i+1} av ${S.qs.length} · ${S.score} rätt</span></div>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="card">
-      <span class="chip">${q.cat}</span>
-      <p style="margin:10px 0 12px">${q.prompt}</p>
+  <div class="qwrap">
+    <div class="qhead"><div class="row" style="justify-content:space-between"><b>${esc(S.title)}</b><span class="muted">${exam?`<b id="timer" class="mono"></b> · `:''}Fråga ${S.i+1} av ${S.qs.length}${exam?'':` · ${S.score} rätt`}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="qbody card">
+      <span class="chip">${CAT_NAMES[q.cat]||q.cat}</span>
+      <div class="prompt">${q.prompt}</div>
       <div id="tipbox" class="tip" hidden></div>
       <div id="ans">${body}</div>
       <div id="fb"></div>
-      <div class="row" style="margin-top:14px">
-        <button class="primary" id="check">Rätta</button>
-        ${q.tip?'<button id="tip">Tips</button>':''}
-        <button id="skip">Visa svar</button>
-        <button id="quit" style="margin-left:auto">Avsluta</button>
-      </div>
-    </div>`;
+    </div>
+    <div class="qbar">
+      <button class="primary" id="check">${exam?(S.i+1>=S.qs.length?'Lämna in':'Svara och gå vidare'):'Rätta'}</button>
+      ${q.tip&&!exam?'<button id="tip">Tips</button>':''}
+      <button id="skip">${exam?'Hoppa över':'Visa svar'}</button>
+      <button id="quit" style="margin-left:auto">Avsluta</button>
+    </div>
+  </div>`;
+  if(exam) tick();
   document.getElementById('check').onclick=check;
   document.getElementById('skip').onclick=()=>check(true);
   const tipBtn=document.getElementById('tip');
   if(tipBtn) tipBtn.onclick=()=>{ const box=document.getElementById('tipbox'); if(box.hidden){ box.innerHTML='<b>Så tänker du:</b>'+q.tip; box.hidden=false; tipBtn.textContent='Dölj tips'; } else { box.hidden=true; tipBtn.textContent='Tips'; } };
-  document.getElementById('quit').onclick=()=>{ if(confirm('Avsluta provet och visa resultatet hittills?')){S.qs=S.qs.slice(0,S.i);finish();} };
+  document.getElementById('quit').onclick=()=>{ if(confirm('Avsluta provet och visa resultatet?')){ if(!exam) S.qs=S.qs.slice(0,S.i); finish(); } };
   if(q.kind==='mcq'||q.kind==='multi'){
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(q.state) return;
       if(q.kind==='mcq'){ app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }
       else { b.classList.toggle('sel'); b.querySelector('.k').textContent=b.classList.contains('sel')?'☑':'☐'; }
     });
+  } else if(q.kind==='script'){
+    document.getElementById('scr').focus();
   } else {
     const ins=[...app.querySelectorAll('[data-f]')];
     ins.forEach((inp,j)=>inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(j<ins.length-1&&!q.state) ins[j+1].focus(); else (q.state?next():check()); } }));
-    ins[0].focus();
+    if(!matchMedia('(pointer:coarse)').matches) ins[0].focus();
   }
 }
 function fieldOk(f,s){
@@ -667,6 +927,7 @@ function fieldOk(f,s){
     const t=s.replace(/[.\s]/g,''); const want=maskInt(f.val).toString(2).padStart(32,'0');
     return /^[01]+$/.test(t)&&(t===want||(t.length===8&&t===want.slice(24)));
   }
+  if(f.type==='bin8'){ const t=s.replace(/\s/g,''); return /^[01]{1,8}$/.test(t)&&parseInt(t,2)===f.val; }
   if(f.type==='sel'){ return s===f.val; }
   return false;
 }
@@ -676,13 +937,23 @@ function fieldShow(f){
   if(f.type==='prefix') return '/'+f.val;
   if(f.type==='mask') return maskStr(f.val)+' (/'+f.val+')';
   if(f.type==='bin') return binIp(maskInt(f.val));
+  if(f.type==='bin8') return bin8(f.val);
   if(f.type==='sel') return f.val;
+}
+function scriptGrade(q,text){
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean), used=new Set();
+  return q.expected.map(e=>{
+    const i=lines.findIndex((l,x)=>!used.has(x)&&e.accept.some(a=>cmdMatch(l,a)));
+    if(i>=0) used.add(i);
+    return {found:i>=0,show:e.accept[0].replace(/(^| )=/g,'$1')};
+  });
 }
 function check(giveUp){
   const q=S.qs[S.i];
   if(q.state){ return next(); }
+  const exam=S.mode==='exam';
   let ok=false, answerHtml='';
-  if(giveUp===true) giveUp=true; else giveUp=false;
+  giveUp=(giveUp===true);
   if(q.kind==='mcq'){
     const sel=app.querySelector('.opt.sel');
     if(!sel&&!giveUp){ flash('Välj ett alternativ först.'); return; }
@@ -708,7 +979,7 @@ function check(giveUp){
       inp.classList.add(good?'ok':'bad'); if(inp.tagName==='SELECT') inp.disabled=true; else inp.readOnly=true;
       const mk=inp.parentElement.querySelector('.mark');
       mk.textContent=good?'✓':'✗'; mk.style.color=good?'var(--ok)':'var(--bad)';
-      if(!good) inp.insertAdjacentHTML('afterend',`<span class="mono" style="grid-column:2/4;color:var(--ok)">Rätt: ${esc(fieldShow(f))}</span>`);
+      if(!good) inp.parentElement.insertAdjacentHTML('beforeend',`<span class="rt mono">Rätt: ${esc(fieldShow(f))}</span>`);
     });
     ok=all;
   } else if(q.kind==='cmd'){
@@ -717,48 +988,134 @@ function check(giveUp){
     ok=!giveUp && q.accept.some(a=>cmdMatch(inp.value,a));
     inp.classList.add(ok?'ok':'bad'); inp.readOnly=true;
     answerHtml=`<div style="margin-top:8px">Rätt svar: <code>${esc(q.accept[0].replace(/(^| )=/g,'$1'))}</code></div>`;
+  } else if(q.kind==='script'){
+    const ta=document.getElementById('scr');
+    if(!giveUp&&!ta.value.trim()){ flash('Skriv kommandona först.'); return; }
+    const res=scriptGrade(q,giveUp?'':ta.value);
+    ok=!giveUp&&res.every(r=>r.found); ta.readOnly=true; ta.classList.add(ok?'ok':'bad');
+    answerHtml=`<ul class="chk">${res.map(r=>`<li class="${r.found?'y':'n'}"><span>${r.found?'✓':'✗'}</span> <code>${esc(r.show)}</code></li>`).join('')}</ul>`;
   }
   q.state=ok?'ok':'bad';
   if(ok) S.score++;
   S.results.push({q,ok});
+  recordResult(q.cat,ok);
+  if(exam){ next(); return; }
   const fb=document.getElementById('fb');
   fb.innerHTML=`<div class="fb ${ok?'ok':'bad'}"><h3>${ok?'Rätt!':(giveUp?'Så här ser svaret ut':'Inte riktigt')}</h3>${answerHtml}
-    ${q.explain?`<details ${ok?'':'open'} style="margin-top:6px"><summary>${q.kind==='fields'||q.kind==='multi'||(q.kind==='mcq'&&q.cat==='Subnätting')?'Så räknar du':'Förklaring'}</summary>${q.explain}</details>`:''}</div>`;
+    ${q.explain?`<details ${ok?'':'open'} style="margin-top:6px"><summary>${q.kind==='fields'||q.kind==='multi'||q.cat==='Subnätting'?'Så räknar du':'Förklaring'}</summary>${q.explain}</details>`:''}</div>`;
   const b=document.getElementById('check'); b.textContent=S.i+1>=S.qs.length?'Se resultat':'Nästa'; b.onclick=next;
   document.getElementById('skip').disabled=true;
-  if(!app.querySelector('input[type=text]')) b.focus();
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(!app.querySelector('input[type=text]')&&q.kind!=='script') b.focus();
 }
-function flash(msg){
-  const fb=document.getElementById('fb'); fb.innerHTML=`<div class="fb bad">${msg}</div>`;
-}
-function next(){ S.i++; render(); window.scrollTo(0,0); }
+function flash(msg){ const fb=document.getElementById('fb'); if(fb) fb.innerHTML=`<div class="fb bad">${msg}</div>`; }
+function next(){ S.i++; render(); app.scrollTop=0; }
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||!S.qs.length||S.done) return;
   const q=S.qs[S.i]; if(!q) return;
-  if(e.target.closest('#tools')) return;
+  if(e.target.closest('#tools')||e.target.matches('textarea')) return;
   if(e.target.matches('input[type=text]')) return;
   if(e.target.matches('button')&&!e.target.classList.contains('opt')) return;
   e.preventDefault(); q.state?next():check();
 });
+
+/* ----- resultat ----- */
 function finish(){
-  S.done=true;
+  stopTimer(); S.done=true; toolsBtn.hidden=false; setTools(window.innerWidth>=900);
+  if(S.mode==='exam') for(let k=S.results.length;k<S.qs.length;k++){ const q=S.qs[k]; if(!S.results.some(r=>r.q===q)) S.results.push({q,ok:false,unanswered:true}); }
   const n=S.results.length, pct=n?Math.round(S.score/n*100):0;
   const msg=pct>=90?'Mycket bra, du är redo.':pct>=75?'Bra jobbat. Titta på det du missade.':pct>=50?'På god väg. Träna mer på det du missade.':'Fortsätt öva, gå igenom häftet och kör om.';
   const wrong=S.results.filter(r=>!r.ok);
-  app.innerHTML=`<h1>Resultat</h1><div class="card"><div class="muted">${esc(S.title)}</div><div class="big">${S.score} / ${n} <span class="muted" style="font-size:1.1rem">(${pct}%)</span></div><p>${msg}</p>
+  const by={}; S.results.forEach(r=>{ const c=by[r.q.cat]||(by[r.q.cat]={r:0,t:0}); c.t++; if(r.ok) c.r++; });
+  const fbk=`<div style="margin:8px 0">${Object.keys(by).map(c=>{ const p=Math.round(by[c].r/by[c].t*100); return `<div class="srow"><span>${CAT_NAMES[c]||c}</span><div class="bar sm"><i style="width:${p}%"></i></div><b>${p}%</b><span class="muted">${by[c].r}/${by[c].t}</span></div>`; }).join('')}</div>`;
+  app.innerHTML=`<h1>Resultat</h1><div class="card"><div class="muted">${esc(S.title)}${S.timeUp?' · Tiden tog slut':''}</div><div class="big">${S.score} / ${n} <span class="muted" style="font-size:1.1rem">(${pct}%)</span></div><p style="margin:0 0 6px">${msg}</p>${fbk}
     <div class="row"><button class="primary" id="again">Nytt prov</button>${wrong.length?`<button id="redo">Träna på de ${wrong.length} felen</button>`:''}<button id="menu">Meny</button></div></div>
-    ${wrong.length?`<div class="card"><h2>Det du missade</h2>${wrong.map(r=>`<div class="review"><span class="chip">${r.q.cat}</span> ${r.q.prompt}<div class="muted" style="margin-top:4px">${summary(r.q)}</div></div>`).join('')}</div>`:''}`;
-  document.getElementById('again').onclick=()=>choose(S.title.startsWith('Blandat')?'mixed':S.title.startsWith('Kommandon')?'cmd':S.title.startsWith('Subnätting')?'subnet':S.title.startsWith('Lektion 1')?'L1':S.title.startsWith('Lektion 2')?'L2':S.title.startsWith('Lektion 3')?'L3':'L4');
-  const rd=document.getElementById('redo'); if(rd) rd.onclick=()=>start('Träna på felen',shuffle(wrong.map(r=>{ const q=r.q; q.shuf=null; q.state=null; return q; })));
+    ${wrong.length?`<div class="card"><h2>Det du missade</h2>${wrong.map(r=>`<div class="review"><span class="chip">${CAT_NAMES[r.q.cat]||r.q.cat}</span> ${r.unanswered?'<span class="muted">(obesvarad)</span> ':''}${r.q.prompt}<div class="muted" style="margin-top:4px">${summary(r.q)}</div>${r.q.explain?`<details style="margin-top:4px"><summary>Förklaring</summary>${r.q.explain}</details>`:''}</div>`).join('')}</div>`:''}
+    <div style="height:64px"></div>`;
+  document.getElementById('again').onclick=()=>S.restart?S.restart():home();
+  const rd=document.getElementById('redo'); if(rd) rd.onclick=()=>{ const keep=S.restart; const list=wrong.map(r=>{ const q=r.q; q.shuf=null; q.state=null; return q; }); start('Träna på felen',shuffle(list)); S.restart=keep; };
   document.getElementById('menu').onclick=home;
+  app.scrollTop=0;
 }
 function summary(q){
   if(q.kind==='mcq') return 'Rätt: '+esc(q.opts.find(o=>o.right).text);
   if(q.kind==='multi') return 'Rätt: '+q.opts.filter(o=>o.right).map(o=>esc(o.text)).join(', ');
   if(q.kind==='fields') return 'Rätt: '+q.fields.map(f=>f.label+' '+esc(fieldShow(f))).join(' · ');
   if(q.kind==='cmd') return 'Rätt: <code>'+esc(q.accept[0].replace(/(^| )=/g,'$1'))+'</code>';
+  if(q.kind==='script') return 'Rätt: '+q.expected.map(e=>'<code>'+esc(e.accept[0].replace(/(^| )=/g,'$1'))+'</code>').join('<br>');
   return '';
 }
+
+/* ============ Studera (skolmaterialet per lektion) ============ */
+const IMP_TXT={L1:'s. 4, 6, 12',L2:'s. 8, 11, 13, 20, Lab 1, Lab 2, Övningar sida 1',L3:'s. 2, 9, 13, 14',L4:'s. 3, 9, 10'};
+function study(key,onlyImp){
+  stopTimer(); S.qs=[]; S.done=false; toolsBtn.hidden=false;
+  key=key||'L1'; const D=STUDY[key];
+  const tabs=Object.keys(STUDY).map(k=>`<button class="tab ${k===key?'on':''}" data-k="${k}">${k==='L1'?'L1 IOS':k==='L2'?'L2 Subnätting':k==='L3'?'L3 DHCP':k==='L4'?'L4 Routing':k==='Lab'?'Labbar':'Övningar'}</button>`).join('');
+  const pages=D.pages.filter(p=>!onlyImp||p.i);
+  const hasPractice=['L1','L2','L3','L4'].includes(key);
+  app.innerHTML=`<div class="qwrap"><div class="qhead"><div class="row" style="justify-content:space-between"><b>Studera: ${esc(D.name)}</b><button id="back">Meny</button></div>
+    <div class="tabs">${tabs}</div></div>
+    <div class="qbody card">
+      <div class="imp-note"><b>⭐ Viktiga sidor enligt Marwan:</b> L1 ${IMP_TXT.L1} · L2 ${IMP_TXT.L2} · L3 ${IMP_TXT.L3} · L4 ${IMP_TXT.L4}</div>
+      <div class="row" style="margin:8px 0"><label class="opts"><input type="checkbox" id="onlyimp" ${onlyImp?'checked':''}> Visa bara viktiga sidor</label>${hasPractice?`<button class="primary" id="prac">Öva på ${key}</button>`:''}</div>
+      ${pages.map(p=>`<details class="pg ${p.i?'imp':''}" ${p.i?'open':''}><summary>${p.i?'<span class="star">⭐ Viktig</span> ':''}${p.n?`<span class="muted">Sida ${p.n}</span> · `:''}<b>${esc(p.t)}</b></summary><pre class="src">${esc(p.b||'(rubrik, bilder i originalet)')}</pre></details>`).join('')}
+      <p class="muted" style="font-size:.85rem">Texten är hämtad ur dina PDF:er och dokument. Bilder, skärmdumpar och topologier syns inte här, se originalet. Sidnumren är samma som i PDF:erna.</p>
+    </div></div>`;
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>study(b.dataset.k,onlyImp));
+  document.getElementById('onlyimp').onchange=e=>study(key,e.target.checked);
+  document.getElementById('back').onclick=home;
+  const pr=document.getElementById('prac'); if(pr) pr.onclick=()=>choose(key);
+}
+
+/* ============ Fusklapp ============ */
+function cheat(){
+  stopTimer(); S.qs=[]; S.done=false; toolsBtn.hidden=false;
+  const pw=[]; for(let n=1;n<=12;n++) pw.push(`<tr><td>${n}</td><td>${Math.pow(2,n)}</td><td>${Math.pow(2,n)-2}</td></tr>`);
+  app.innerHTML=`<div class="qwrap"><div class="qhead"><div class="row" style="justify-content:space-between"><b>Fusklapp</b><span class="row"><button class="primary" id="prt">Skriv ut / spara som PDF</button><button id="back">Meny</button></span></div></div>
+  <div class="qbody card cheat">
+   <div class="cols">
+    <section><h3>Magiska listan</h3><table class="t"><tr><th>Oktett</th><th>Ettor</th><th>Intervall</th></tr>${[128,192,224,240,248,252,254,255].map(v=>`<tr><td>${v}</td><td>${MAGIC[v]}</td><td>${256-v||1}</td></tr>`).join('')}</table>
+    <p>Bitvärden: <b>128 64 32 16 8 4 2 1</b></p></section>
+    <section><h3>Tvåpotenser</h3><table class="t"><tr><th>n</th><th>2<sup>n</sup></th><th>2<sup>n</sup>−2</th></tr>${pw.join('')}</table></section>
+    <section><h3>Formler</h3><ul><li>Subnätbitar = ny prefix − klassprefix</li><li>Antal subnät = 2<sup>subnätbitar</sup></li><li>Hostbitar = 32 − prefix</li><li>Hosts = 2<sup>hostbitar</sup> − 2</li><li>Intervall = 256 − maskvärde (i oktetten som varken är 255 eller 0)</li><li>Första host = nätverk + 1, sista = broadcast − 1</li><li>Broadcast = nästa subnät − 1</li></ul>
+    <h3>Klasser</h3><ul><li>A: 1–126, /8</li><li>B: 128–191, /16</li><li>C: 192–223, /24</li></ul></section>
+    <section><h3>Subnätting i steg</h3><ol><li>Skriv masken, hitta intervallet (256 − maskvärde).</li><li>Hitta största multipeln av intervallet ≤ IP-värdet i den oktetten: nätverksadressen.</li><li>Broadcast = nätverk + intervall − 1.</li><li>Host = nätverk+1 till broadcast−1.</li></ol></section>
+    <section><h3>IOS-lägen</h3><ul><li><code>Router&gt;</code> User EXEC</li><li><code>Router#</code> Privileged EXEC (<code>enable</code>)</li><li><code>Router(config)#</code> global (<code>configure terminal</code>)</li><li><code>Router(config-if)#</code> interface</li><li><code>Ctrl+Z</code> tillbaka till #, <code>exit</code> ett steg upp</li></ul>
+    <h3>Minnen</h3><ul><li>Flash: IOS, icke-flyktigt</li><li>RAM: running-config, routingtabell, ARP, flyktigt</li><li>NVRAM: startup-config</li><li>ROM: bootstrap, POST, ROMmon</li></ul></section>
+    <section><h3>Grundkonfiguration</h3><pre class="src">hostname R1
+enable secret cisco
+line console 0
+ password cisco
+ login
+line vty 0 4
+ password cisco
+ login
+service password-encryption
+banner motd #Endast behoriga#
+copy running-config startup-config
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown</pre></section>
+    <section><h3>DHCPv4 på router</h3><pre class="src">ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp pool LAN
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 8.8.8.8
+interface g0/0
+ ip helper-address 10.0.0.2   (relay)
+interface g0/1
+ ip address dhcp   (klient)</pre><p>DORA: Discover, Offer, Request, Acknowledge.<br><code>show ip dhcp binding</code>, <code>show ip dhcp pool</code>, <code>ipconfig /all</code>, <code>ipconfig /renew</code></p></section>
+    <section><h3>Statisk routing</h3><pre class="src">ip route 192.168.2.0 255.255.255.0 10.0.0.2
+ip route 192.168.2.0 255.255.255.0 s0/0/0
+ip route 0.0.0.0 0.0.0.0 10.0.0.2</pre><ul><li>Next hop = recursive route, exit interface = directly connected</li><li>C = connected, L = local, S = statisk, S* = default route</li><li>Stub-nätverk har bara en väg ut: använd default route</li></ul>
+    <h3>Verifiera</h3><p><code>show running-config</code> · <code>show ip interface brief</code> · <code>show ip route</code> · <code>show interfaces</code> · <code>show version</code> · <code>ping</code></p></section>
+   </div>
+  </div></div>`;
+  document.getElementById('prt').onclick=()=>window.print();
+  document.getElementById('back').onclick=home;
+}
+
 /* ===== Tips: så tänker du enklast ===== */
 function intervalHtml(p){
   const k=p%8===0?p/8-1:Math.floor(p/8), bits=p-8*k, step=Math.pow(2,8-bits), maskOct=(maskInt(p)>>>(24-8*k))&255;
@@ -797,10 +1154,11 @@ function tipMethod(){ return `<ol><li>Skriv masken binärt (ettor först, nollor
   const ghm=genHostsMethod; genHostsMethod=()=>{ const q=ghm(); q.tip=tipMethod(); return q; };
   const gtm=genTopoMethod; genTopoMethod=()=>{ const q=gtm(); q.tip=tipMethod(); return q; };
 })();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
 initTools();
-setTools(window.innerWidth>=1100);
+setTools(window.innerWidth>=900);
 home();
-window.__t={calcExpr,d2b,b2d,genMagic,genHostsMethod,genTopoMethod,ipToInt,intToIp,maskInt,subnetInfo,genSubnetFields,genWhichSubnet,genPrefix,genMaskForHosts,genAssignable,genTopology,fieldOk,cmdMatch,BANK,CMDS,CMD_ALL:CMDS,buildMixed,buildLesson,buildSubnet,mc};
+window.__t={genRouteRead,genBinary,genScenario,scriptGrade,STUDY,buildWeak,poolFor,S,calcExpr,d2b,b2d,genMagic,genHostsMethod,genTopoMethod,ipToInt,intToIp,maskInt,subnetInfo,genSubnetFields,genWhichSubnet,genPrefix,genMaskForHosts,genAssignable,genTopology,fieldOk,cmdMatch,BANK,CMDS,CMD_ALL:CMDS,buildMixed,buildLesson,buildSubnet,mc};
 </script>
 </body>
 </html>
